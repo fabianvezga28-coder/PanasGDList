@@ -1,137 +1,338 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ranking | PanasGDList</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .ranking-list {
-      display: grid;
-      gap: 12px;
-      margin-top: 25px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>Ranking | PanasGDList</title>
 
-    .player-row {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      padding: 16px;
-      background: #111625;
-      border: 1px solid #222b40;
-      border-radius: 13px;
-    }
-
-    .rank-number {
-      font-size: 23px;
-      font-weight: bold;
-      min-width: 38px;
-      text-align: center;
-      color: #b9a8ff;
-    }
-
-    .player-info {
-      flex: 1;
-      font-weight: bold;
-    }
-
-    .player-points {
-      color: #b9a8ff;
-      font-weight: bold;
-    }
-
-    .empty {
-      padding: 40px 15px;
-      text-align: center;
-      color: #929bb1;
-      background: #111625;
-      border-radius: 14px;
-    }
-  </style>
+<style>
+:root{
+ --bg:#080b14;
+ --panel:#111625;
+ --text:#f5f6ff;
+ --muted:#929bb1;
+ --primary:#8265ff;
+ --border:#222b40;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:24px 16px;
+ background:#0b0f1b;
+ border-bottom:2px solid var(--primary);
+}
+.header-inner,main{
+ max-width:850px;
+ margin:auto;
+}
+h1{
+ margin:0;
+ font-size:clamp(26px,6vw,36px);
+}
+h1 span{color:var(--primary)}
+.subtitle{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:7px;
+}
+main{padding:20px 14px 45px}
+nav{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-bottom:20px;
+}
+nav a{
+ padding:10px 13px;
+ background:#192238;
+ border:1px solid #303b55;
+ border-radius:8px;
+ color:white;
+ text-decoration:none;
+ font-size:13px;
+}
+.panel{
+ padding:16px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:13px;
+ margin-bottom:16px;
+}
+h2{
+ margin:0 0 15px;
+ font-size:19px;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ margin-bottom:16px;
+}
+.stat{
+ background:#090d18;
+ padding:14px;
+ border-radius:10px;
+}
+.stat strong{
+ display:block;
+ font-size:23px;
+ color:var(--primary);
+}
+.stat small{
+ color:var(--muted);
+}
+.ranking{
+ display:grid;
+ gap:9px;
+}
+.player{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:13px;
+ background:#090d18;
+ border:1px solid var(--border);
+ border-radius:10px;
+}
+.position{
+ min-width:38px;
+ font-size:19px;
+ font-weight:900;
+ text-align:center;
+ color:var(--primary);
+}
+.player-info{
+ flex:1;
+ min-width:0;
+}
+.player-info strong{
+ display:block;
+ overflow-wrap:anywhere;
+}
+.player-info small{
+ display:block;
+ color:var(--muted);
+ margin-top:5px;
+}
+.points{
+ font-weight:900;
+ font-size:17px;
+ white-space:nowrap;
+ color:#9ce9b0;
+}
+.empty,.status{
+ padding:14px;
+ background:#090d18;
+ border-radius:9px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.5;
+}
+.status.error{color:#ff8794}
+.status.success{color:#9ce9b0}
+footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ padding:20px;
+}
+@media(max-width:450px){
+ .panel{padding:12px}
+ .player{gap:7px;padding:10px}
+ .position{min-width:30px;font-size:16px}
+ .points{font-size:14px}
+}
+</style>
 </head>
 
 <body>
-  <header class="topbar">
-    <a href="index.html" class="logo">PanasGDList</a>
-    <nav>
-      <a href="index.html">Inicio</a>
-      <a href="list.html">Lista</a>
-      <a href="ranking.html">Ranking</a>
-      <a href="completions.html">Completions</a>
-      <a href="players.html">Jugadores</a>
-    </nav>
-  </header>
 
-  <main class="page-content">
-    <div class="page-heading">
-      <h1>Ranking de jugadores</h1>
-      <p>Los jugadores con más puntos en PanasGDList.</p>
-    </div>
+<header>
+ <div class="header-inner">
+  <h1>Panas<span>GD</span>List</h1>
+  <p class="subtitle">Ranking oficial de jugadores</p>
+ </div>
+</header>
 
-    <section id="rankingList" class="ranking-list">
-      <div class="empty">Cargando ranking...</div>
-    </section>
-  </main>
+<main>
 
-  <script>
-    const rankingList = document.getElementById("rankingList");
+<nav>
+ <a href="index.html">Inicio</a>
+ <a href="list.html">Lista</a>
+ <a href="completions.html">Completions</a>
+ <a href="players.html">Jugadores</a>
+</nav>
 
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
-    }
+<section class="panel">
+ <h2>Ranking de jugadores</h2>
 
-    async function loadRanking() {
-      try {
-        const response = await fetch("./levels.json?t=" + Date.now());
-        if (!response.ok) throw new Error();
+ <div class="stats">
+  <div class="stat">
+   <strong id="totalPlayers">0</strong>
+   <small>Jugadores</small>
+  </div>
+  <div class="stat">
+   <strong id="totalCompletions">0</strong>
+   <small>Completions</small>
+  </div>
+ </div>
 
-        const data = await response.json();
-        const levels = Array.isArray(data.levels) ? data.levels : [];
+ <div class="status" id="status">Cargando ranking...</div>
+</section>
 
-        const players = {};
+<section class="panel">
+ <h2>Clasificación</h2>
+ <div class="ranking" id="ranking"></div>
+</section>
 
-        levels.forEach(level => {
-          const name = String(level.player || "").trim();
-          if (!name) return;
+</main>
 
-          if (!players[name]) {
-            players[name] = 0;
-          }
+<footer>
+ PanasGDList · Ranking de completaciones
+</footer>
 
-          players[name] += Number(level.points) || 0;
-        });
+<script>
+const $=id=>document.getElementById(id);
 
-        const sorted = Object.entries(players)
-          .map(([name, points]) => ({ name, points }))
-          .sort((a, b) => b.points - a.points);
+function calcularPuntos(position){
+ position=Number(position);
 
-        if (!sorted.length) {
-          rankingList.innerHTML =
-            '<div class="empty">Todavía no hay jugadores en el ranking.</div>';
-          return;
-        }
+ if(position===1)return 50;
+ if(position>=2&&position<=5)return 35;
+ if(position>=6&&position<=10)return 25;
+ if(position>=11&&position<=25)return 20;
+ if(position>=26)return 10;
 
-        rankingList.innerHTML = sorted.map((player, index) => `
-          <article class="player-row">
-            <div class="rank-number">#${index + 1}</div>
-            <div class="player-info">${escapeHTML(player.name)}</div>
-            <div class="player-points">${player.points} pts</div>
-          </article>
-        `).join("");
+ return 0;
+}
 
-      } catch (error) {
-        rankingList.innerHTML =
-          '<div class="empty">No se pudo cargar el ranking.</div>';
-      }
-    }
+async function loadRanking(){
+ try{
+  const [playersResponse,completionsResponse,levelsResponse]=
+   await Promise.all([
+    fetch("./players.json",{cache:"no-store"}),
+    fetch("./completions.json",{cache:"no-store"}),
+    fetch("./levels.json",{cache:"no-store"})
+   ]);
 
-    loadRanking();
-  </script>
+  if(!playersResponse.ok||
+     !completionsResponse.ok||
+     !levelsResponse.ok){
+   throw new Error("No se pudieron cargar los archivos de datos.");
+  }
+
+  const [playersData,completionsData,levelsData]=
+   await Promise.all([
+    playersResponse.json(),
+    completionsResponse.json(),
+    levelsResponse.json()
+   ]);
+
+  if(!Array.isArray(playersData.players)||
+     !Array.isArray(completionsData.completions)||
+     !Array.isArray(levelsData.levels)){
+   throw new Error("El formato de los archivos no es válido.");
+  }
+
+  const playersMap=new Map();
+
+  playersData.players.forEach(player=>{
+   const name=typeof player==="string"?player:player.name;
+
+   if(!name)return;
+
+   if(!playersMap.has(name)){
+    playersMap.set(name,{
+     name,
+     points:0,
+     completions:0
+    });
+   }
+  });
+
+  completionsData.completions.forEach(completion=>{
+   const playerName=completion.player;
+
+   if(!playerName)return;
+
+   if(!playersMap.has(playerName)){
+    playersMap.set(playerName,{
+     name:playerName,
+     points:0,
+     completions:0
+    });
+   }
+
+   const level=levelsData.levels.find(
+    item=>item.name===completion.level
+   );
+
+   if(!level)return;
+
+   const points=calcularPuntos(level.position);
+
+   const player=playersMap.get(playerName);
+   player.points+=points;
+   player.completions++;
+  });
+
+  const ranking=Array.from(playersMap.values());
+
+  ranking.sort((a,b)=>
+   b.points-a.points||
+   b.completions-a.completions||
+   a.name.localeCompare(b.name)
+  );
+
+  $("totalPlayers").textContent=ranking.length;
+  $("totalCompletions").textContent=
+   completionsData.completions.length;
+
+  if(!ranking.length){
+   $("ranking").innerHTML=
+    '<div class="empty">Todavía no hay jugadores registrados.</div>';
+  }else{
+   $("ranking").innerHTML=ranking.map((player,index)=>`
+    <article class="player">
+     <div class="position">#${index+1}</div>
+     <div class="player-info">
+      <strong>${escapeHTML(player.name)}</strong>
+      <small>${player.completions} completions</small>
+     </div>
+     <div class="points">${player.points} pts</div>
+    </article>
+   `).join("");
+  }
+
+  $("status").textContent="Ranking actualizado correctamente.";
+  $("status").className="status success";
+
+ }catch(error){
+  $("status").textContent=error.message;
+  $("status").className="status error";
+  $("ranking").innerHTML=
+   '<div class="empty">No se pudo mostrar el ranking.</div>';
+ }
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[c]);
+}
+
+loadRanking();
+</script>
+
 </body>
 </html>
