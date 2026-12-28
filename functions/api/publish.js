@@ -31,7 +31,7 @@ export default async function handler(req, res) {
 
     if (!Array.isArray(body.levels) || body.levels.length > 500) {
       return res.status(400).json({
-        error: "Lista inválida"
+        error: "Lista de niveles inválida"
       });
     }
 
@@ -43,8 +43,7 @@ export default async function handler(req, res) {
 
     const branch = GITHUB_BRANCH || "main";
 
-    const url =
-      `https://api.github.com/repos/${GITHUB_REPO}/contents/levels.json`;
+    const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/levels.json`;
 
     const headers = {
       Authorization: `Bearer ${GITHUB_TOKEN}`,
@@ -63,8 +62,10 @@ export default async function handler(req, res) {
       const file = await current.json();
       sha = file.sha;
     } else if (current.status !== 404) {
+      const error = await current.text();
       return res.status(502).json({
-        error: "No se pudo consultar GitHub"
+        error: "Error consultando GitHub",
+        details: error
       });
     }
 
@@ -74,12 +75,9 @@ export default async function handler(req, res) {
 
     const update = await fetch(url, {
       method: "PUT",
-      headers: {
-        ...headers,
-        "Content-Type": "application/json"
-      },
+      headers,
       body: JSON.stringify({
-        message: "Actualizar completions de PanasGDList",
+        message: "Actualizar niveles de PanasGDList",
         content: Buffer.from(content).toString("base64"),
         branch,
         ...(sha ? { sha } : {})
@@ -87,19 +85,22 @@ export default async function handler(req, res) {
     });
 
     if (!update.ok) {
+      const error = await update.text();
       return res.status(502).json({
-        error: "GitHub no pudo guardar los cambios"
+        error: "GitHub no pudo guardar los niveles",
+        details: error
       });
     }
 
     return res.status(200).json({
       success: true,
-      message: "Completions publicadas correctamente"
+      message: "Niveles publicados correctamente"
     });
 
   } catch (error) {
     return res.status(500).json({
-      error: "Error interno al publicar"
+      error: "Error interno al publicar",
+      details: error.message
     });
   }
 }
