@@ -1,74 +1,224 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La Lista | PanasGDList</title>
+  <title>Lista | PanasGDList</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .level-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 25px;
+    }
+
+    .level-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+      background: #111625;
+      border: 1px solid #222b40;
+      border-radius: 14px;
+    }
+
+    .level-cover {
+      width: 150px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 9px;
+      background: #080b14;
+      flex-shrink: 0;
+    }
+
+    .level-position {
+      font-size: 22px;
+      font-weight: bold;
+      min-width: 35px;
+      text-align: center;
+    }
+
+    .level-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .level-info h3 {
+      margin: 0 0 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .level-info p {
+      margin: 5px 0;
+      color: #929bb1;
+    }
+
+    .difficulty {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #29243f;
+      color: #c5b5ff;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 45px 15px;
+      color: #929bb1;
+      background: #111625;
+      border-radius: 14px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 20px;
+    }
+
+    .filter {
+      padding: 9px 14px;
+      border: 1px solid #222b40;
+      border-radius: 9px;
+      background: #111625;
+      color: #f5f6ff;
+      cursor: pointer;
+    }
+
+    .filter.active {
+      background: #8265ff;
+      border-color: #8265ff;
+    }
+
+    @media (max-width: 550px) {
+      .level-item {
+        gap: 10px;
+        padding: 10px;
+      }
+
+      .level-cover {
+        width: 105px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-
-  <header class="header">
-    <a href="index.html" class="logo">Panas<span>GD</span>List</a>
-
+  <header class="topbar">
+    <a href="index.html" class="logo">PanasGDList</a>
     <nav>
+      <a href="index.html">Inicio</a>
       <a href="list.html">Lista</a>
       <a href="ranking.html">Ranking</a>
-      <a href="completions.html">Completaciones</a>
+      <a href="completions.html">Completions</a>
       <a href="players.html">Jugadores</a>
-      <a href="login.html" class="login-link">Entrar</a>
     </nav>
   </header>
 
   <main class="page-content">
-    <section class="page-heading">
-      <p class="tag">PANASGD COMMUNITY</p>
-      <h1>La <span>Lista</span></h1>
-      <p>Los niveles más difíciles completados por nuestra comunidad.</p>
-    </section>
-
-    <div class="filters">
-      <button class="filter active">Todos</button>
-      <button class="filter">Hard Demon</button>
-      <button class="filter">Insane Demon</button>
-      <button class="filter">Extreme Demon</button>
+    <div class="page-heading">
+      <h1>Lista de completions</h1>
+      <p>Los niveles completados por la comunidad.</p>
     </div>
 
-    <section class="level-list">
-      <div class="level-item">
-        <div class="level-position">#1</div>
-        <div class="level-info">
-          <h2>Ejemplo de nivel</h2>
-          <p>Creator: Nombre del creador</p>
-        </div>
-        <span class="difficulty extreme">Extreme Demon</span>
-      </div>
+    <div class="filters">
+      <button class="filter active" data-filter="TODOS">Todos</button>
+      <button class="filter" data-filter="HARD DEMON">Hard Demon</button>
+      <button class="filter" data-filter="INSANE DEMON">Insane Demon</button>
+      <button class="filter" data-filter="EXTREME DEMON">Extreme Demon</button>
+    </div>
 
-      <div class="level-item">
-        <div class="level-position">#2</div>
-        <div class="level-info">
-          <h2>Otro ejemplo</h2>
-          <p>Creator: Nombre del creador</p>
-        </div>
-        <span class="difficulty insane">Insane Demon</span>
-      </div>
-
-      <div class="level-item">
-        <div class="level-position">#3</div>
-        <div class="level-info">
-          <h2>Un tercer ejemplo</h2>
-          <p>Creator: Nombre del creador</p>
-        </div>
-        <span class="difficulty hard">Hard Demon</span>
-      </div>
+    <section id="levelList" class="level-list">
+      <div class="empty">Cargando lista...</div>
     </section>
   </main>
 
-  <footer>
-    <p>© 2026 PanasGDList</p>
-    <p>Una comunidad de Geometry Dash.</p>
-  </footer>
+  <script>
+    const list = document.getElementById("levelList");
+    let levels = [];
+    let currentFilter = "TODOS";
 
+    function safeUrl(value) {
+      try {
+        const url = new URL(value);
+        if (url.protocol === "https:" || url.protocol === "http:") {
+          return url.href;
+        }
+      } catch (error) {}
+      return "";
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function renderLevels() {
+      const filtered = levels.filter(level =>
+        currentFilter === "TODOS" ||
+        String(level.difficulty).toUpperCase() === currentFilter
+      );
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty">Todavía no hay completions en esta categoría.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map((level, index) => {
+        const cover = safeUrl(level.cover || level.image);
+        const image = cover
+          ? `<img class="level-cover" src="${escapeHTML(cover)}" alt="Portada de ${escapeHTML(level.name)}">`
+          : '<div class="level-cover"></div>';
+
+        return `
+          <article class="level-item">
+            <div class="level-position">#${escapeHTML(level.position || index + 1)}</div>
+            ${image}
+            <div class="level-info">
+              <h3>${escapeHTML(level.name)}</h3>
+              <p>Jugador: ${escapeHTML(level.player)}</p>
+              <p>Verificador: ${escapeHTML(level.verifier)}</p>
+              <span class="difficulty">${escapeHTML(level.difficulty)}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(item =>
+          item.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        currentFilter = button.dataset.filter;
+        renderLevels();
+      });
+    });
+
+    async function loadLevels() {
+      try {
+        const response = await fetch("./levels.json?t=" + Date.now());
+
+        if (!response.ok) throw new Error("No se pudo cargar levels.json");
+
+        const data = await response.json();
+        levels = Array.isArray(data.levels) ? data.levels : [];
+        renderLevels();
+      } catch (error) {
+        list.innerHTML = '<div class="empty">No se pudo cargar la lista. Inténtalo más tarde.</div>';
+      }
+    }
+
+    loadLevels();
+  </script>
 </body>
 </html>
