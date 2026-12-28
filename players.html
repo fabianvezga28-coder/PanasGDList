@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jugadores | PanasGDList</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .player-search {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 20px;
+      padding: 13px;
+      border-radius: 9px;
+      border: 1px solid #222b40;
+      background: #111625;
+      color: #f5f6ff;
+      font-size: 15px;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 15px;
+      margin-top: 22px;
+    }
+
+    .profile-card {
+      padding: 20px;
+      background: #111625;
+      border: 1px solid #222b40;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .profile-avatar {
+      width: 65px;
+      height: 65px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #29243f;
+      color: #c5b5ff;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .profile-card h3 {
+      margin: 8px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-card p {
+      color: #929bb1;
+      margin: 6px 0;
+    }
+
+    .empty {
+      padding: 40px 15px;
+      text-align: center;
+      color: #929bb1;
+      background: #111625;
+      border-radius: 14px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a href="index.html" class="logo">PanasGDList</a>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="list.html">Lista</a>
+      <a href="ranking.html">Ranking</a>
+      <a href="completions.html">Completions</a>
+      <a href="players.html">Jugadores</a>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    <div class="page-heading">
+      <h1>Jugadores</h1>
+      <p>Conoce a los jugadores de PanasGDList.</p>
+    </div>
+
+    <input
+      type="search"
+      id="searchPlayer"
+      class="player-search"
+      placeholder="Buscar jugador..."
+      autocomplete="off"
+    >
+
+    <section id="playersGrid" class="players-grid">
+      <div class="empty">Cargando jugadores...</div>
+    </section>
+  </main>
+
+  <script>
+    const grid = document.getElementById("playersGrid");
+    const search = document.getElementById("searchPlayer");
+    let players = [];
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function renderPlayers() {
+      const query = search.value.trim().toLowerCase();
+
+      const filtered = players.filter(player =>
+        player.name.toLowerCase().includes(query)
+      );
+
+      if (!filtered.length) {
+        grid.innerHTML =
+          '<div class="empty">No se encontraron jugadores.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(player => `
+        <article class="profile-card">
+          <div class="profile-avatar">
+            ${escapeHTML(player.name.charAt(0).toUpperCase())}
+          </div>
+          <h3>${escapeHTML(player.name)}</h3>
+          <p>${player.completions} completions</p>
+          <p>${player.points} puntos</p>
+        </article>
+      `).join("");
+    }
+
+    async function loadPlayers() {
+      try {
+        const response = await fetch("./levels.json?t=" + Date.now());
+        if (!response.ok) throw new Error();
+
+        const data = await response.json();
+        const levels = Array.isArray(data.levels) ? data.levels : [];
+
+        const grouped = {};
+
+        levels.forEach(level => {
+          const name = String(level.player || "").trim();
+          if (!name) return;
+
+          if (!grouped[name]) {
+            grouped[name] = {
+              name,
+              completions: 0,
+              points: 0
+            };
+          }
+
+          grouped[name].completions++;
+          grouped[name].points += Number(level.points) || 0;
+        });
+
+        players = Object.values(grouped);
+        renderPlayers();
+
+      } catch (error) {
+        grid.innerHTML =
+          '<div class="empty">No se pudieron cargar los jugadores.</div>';
+      }
+    }
+
+    search.addEventListener("input", renderPlayers);
+    loadPlayers();
+  </script>
+</body>
+</html>
