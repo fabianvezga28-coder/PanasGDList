@@ -8,732 +8,618 @@
 
 <style>
 :root {
-  --bg: #080b14;
-  --panel: #111625;
-  --field: #090d18;
-  --text: #f5f6ff;
-  --muted: #929bb1;
-  --primary: #8265ff;
-  --border: #222b40;
-  --red: #ff5367;
+  --bg:#080b14;--panel:#111625;--field:#090d18;
+  --text:#f5f6ff;--muted:#929bb1;--primary:#8265ff;
+  --border:#222b40;--red:#ff5367;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-}
-
-header {
-  padding: 24px 16px;
-  background: #0b0f1b;
-  border-bottom: 2px solid var(--primary);
-}
-
-.header-inner, main {
-  max-width: 850px;
-  margin: auto;
-}
-
-h1 {
-  margin: 0;
-  font-size: clamp(25px, 6vw, 36px);
-}
-
-h1 span { color: var(--primary); }
-
-.subtitle {
-  margin: 7px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-main { padding: 20px 14px 45px; }
-
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-button {
-  padding: 12px;
-  border: 0;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.publish, .save {
-  background: var(--primary);
-  color: white;
-}
-
-.public {
-  background: #192238;
-  color: white;
-  border: 1px solid #303b55;
-}
-
-.panel {
-  padding: 16px;
-  margin-bottom: 18px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-}
-
-h2 {
-  margin: 0 0 16px;
-  font-size: 19px;
-}
-
-.field { margin-bottom: 13px; }
-
-label {
-  display: block;
-  margin-bottom: 7px;
-  color: #d4d4de;
-  font-size: 13px;
-}
-
-input, select {
-  display: block;
-  width: 100%;
-  min-height: 44px;
-  padding: 11px;
-  color: var(--text);
-  background: var(--field);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-input:focus, select:focus {
-  outline: 1px solid var(--primary);
-  border-color: var(--primary);
-}
-
-.preview {
-  display: none;
-  width: 100%;
-  max-height: 240px;
-  margin-top: 12px;
-  object-fit: contain;
-  background: #090d18;
-  border-radius: 9px;
-}
-
-.form-actions {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-}
-
-.cancel {
-  background: #30303a;
-  color: white;
-}
-
-.level-list {
-  display: grid;
-  gap: 10px;
-}
-
-.level {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
-  background: #090d18;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  min-width: 0;
-}
-
-.cover {
-  width: 76px;
-  height: 76px;
-  flex-shrink: 0;
-  object-fit: cover;
-  border-radius: 7px;
-  background: #192238;
-}
-
-.rank {
-  color: var(--primary);
-  font-weight: 900;
-  font-size: 16px;
-  min-width: 30px;
-  text-align: center;
-}
-
-.info {
-  flex: 1;
-  min-width: 0;
-}
-
-.info strong {
-  display: block;
-  overflow-wrap: anywhere;
-  margin-bottom: 5px;
-}
-
-.info small {
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.level-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  flex-shrink: 0;
-}
-
-.level-buttons button {
-  min-width: 42px;
-  padding: 8px 5px;
-  background: #192238;
-  color: white;
-}
-
-.level-buttons .delete { color: #ff8794; }
-
-.empty, .status {
-  padding: 13px;
-  color: var(--muted);
-  background: #090d18;
-  border-radius: 9px;
-  font-size: 13px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.status { margin-bottom: 17px; }
-.status.error { color: #ff8794; }
-.status.success { color: #9ce9b0; }
-
-.count {
-  color: var(--muted);
-  font-size: 13px;
-  margin: -7px 0 13px;
-}
-
-@media (max-width: 520px) {
-  .actions { grid-template-columns: 1fr; }
-  .panel { padding: 12px; }
-  .level { gap: 7px; padding: 7px; }
-  .cover { width: 54px; height: 62px; }
-  .rank { min-width: 24px; font-size: 13px; }
-  .info strong { font-size: 13px; }
-  .info small { font-size: 10px; }
-  .level-buttons button {
-    min-width: 34px;
-    padding: 8px 4px;
-  }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:24px 16px;background:#0b0f1b;border-bottom:2px solid var(--primary)}
+.header-inner,main{max-width:850px;margin:auto}
+h1{margin:0;font-size:clamp(25px,6vw,36px)}
+h1 span{color:var(--primary)}
+.subtitle{margin:7px 0 0;color:var(--muted);font-size:13px}
+main{padding:20px 14px 45px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+button{padding:12px;border:0;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.publish,.save{background:var(--primary);color:white}
+.public{background:#192238;color:white;border:1px solid #303b55}
+.panel{padding:16px;margin-bottom:18px;background:var(--panel);border:1px solid var(--border);border-radius:13px}
+h2{margin:0 0 16px;font-size:19px}
+.field{margin-bottom:13px}
+label{display:block;margin-bottom:7px;color:#d4d4de;font-size:13px}
+input,select{display:block;width:100%;min-height:44px;padding:11px;color:var(--text);background:var(--field);border:1px solid var(--border);border-radius:8px;font-size:14px}
+input:focus,select:focus{outline:1px solid var(--primary);border-color:var(--primary)}
+.preview{display:none;width:100%;max-height:240px;margin-top:12px;object-fit:contain;background:#090d18;border-radius:9px}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap}
+.cancel{background:#30303a;color:white}
+.level-list{display:grid;gap:10px}
+.level{display:flex;align-items:center;gap:10px;padding:10px;background:#090d18;border:1px solid var(--border);border-radius:10px;min-width:0}
+.cover{width:76px;height:76px;flex-shrink:0;object-fit:cover;border-radius:7px;background:#192238}
+.rank{color:var(--primary);font-weight:900;font-size:16px;min-width:30px;text-align:center}
+.info{flex:1;min-width:0}
+.info strong{display:block;overflow-wrap:anywhere;margin-bottom:5px}
+.info small{color:var(--muted);line-height:1.6}
+.level-buttons{display:flex;flex-direction:column;gap:5px;flex-shrink:0}
+.level-buttons button{min-width:42px;padding:8px 5px;background:#192238;color:white}
+.level-buttons .delete{color:#ff8794}
+.empty,.status{padding:13px;color:var(--muted);background:#090d18;border-radius:9px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.status{margin-bottom:17px}
+.status.error{color:#ff8794}
+.status.success{color:#9ce9b0}
+.count{color:var(--muted);font-size:13px;margin:-7px 0 13px}
+.points{color:#9ce9b0;font-weight:bold}
+@media(max-width:520px){
+ .actions{grid-template-columns:1fr}
+ .panel{padding:12px}
+ .level{gap:7px;padding:7px}
+ .cover{width:54px;height:62px}
+ .rank{min-width:24px;font-size:13px}
+ .info strong{font-size:13px}
+ .info small{font-size:10px}
+ .level-buttons button{min-width:34px;padding:8px 4px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="header-inner">
-    <h1>Panas<span>GD</span>List</h1>
-    <p class="subtitle">Editor de la lista de completaciones</p>
-  </div>
+ <div class="header-inner">
+  <h1>Panas<span>GD</span>List</h1>
+  <p class="subtitle">Editor de la lista de completaciones</p>
+ </div>
 </header>
 
 <main>
 
 <div class="actions">
-  <button class="publish" id="publish">Publicar nueva versión</button>
-  <button class="public" id="viewPublic">Ver lista pública</button>
+ <button class="publish" id="publish">Publicar niveles</button>
+ <button class="public" id="viewPublic">Ver lista pública</button>
 </div>
 
-<div class="status" id="status" role="status">
-  Cargando niveles...
-</div>
+<div class="status" id="status" role="status">Cargando datos...</div>
 
 <section class="panel">
-  <h2 id="formTitle">Añadir nivel</h2>
-
-  <form id="levelForm">
-
-    <div class="field">
-      <label for="name">Nombre del nivel</label>
-      <input id="name" required maxlength="120">
-    </div>
-
-    <div class="field">
-      <label for="position">Posición de entrada</label>
-      <input id="position" type="number" min="1" step="1"
-        required placeholder="Ejemplo: 2">
-    </div>
-
-    <div class="field">
-      <label for="creator">Creador</label>
-      <input id="creator" required maxlength="120">
-    </div>
-
-    <div class="field">
-      <label for="verifier">Verificador</label>
-      <input id="verifier" maxlength="120">
-    </div>
-
-    <div class="field">
-      <label for="difficulty">Dificultad</label>
-      <select id="difficulty">
-        <option>EXTREME DEMON</option>
-        <option>INSANE DEMON</option>
-        <option>HARD DEMON</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label for="cover">URL de la portada</label>
-      <input id="cover" type="url" placeholder="https://...">
-      <img class="preview" id="preview" alt="Vista previa de portada">
-    </div>
-
-    <div class="field">
-      <label for="video">URL del vídeo</label>
-      <input id="video" type="url" placeholder="https://...">
-    </div>
-
-    <div class="form-actions">
-      <button class="save" id="saveLevel" type="submit">
-        Añadir nivel
-      </button>
-      <button class="cancel" id="cancelEdit" type="button" hidden>
-        Cancelar edición
-      </button>
-    </div>
-
-  </form>
+ <h2 id="formTitle">Añadir nivel</h2>
+ <form id="levelForm">
+  <div class="field">
+   <label for="name">Nombre del nivel</label>
+   <input id="name" required maxlength="120">
+  </div>
+  <div class="field">
+   <label for="position">Posición de entrada</label>
+   <input id="position" type="number" min="1" step="1" required>
+  </div>
+  <div class="field">
+   <label for="creator">Creador</label>
+   <input id="creator" required maxlength="120">
+  </div>
+  <div class="field">
+   <label for="verifier">Verificador</label>
+   <input id="verifier" maxlength="120">
+  </div>
+  <div class="field">
+   <label for="difficulty">Dificultad</label>
+   <select id="difficulty">
+    <option>EXTREME DEMON</option>
+    <option>INSANE DEMON</option>
+    <option>HARD DEMON</option>
+   </select>
+  </div>
+  <div class="field">
+   <label for="cover">URL de la portada</label>
+   <input id="cover" type="url" placeholder="https://...">
+   <img class="preview" id="preview" alt="Vista previa">
+  </div>
+  <div class="field">
+   <label for="video">URL del vídeo</label>
+   <input id="video" type="url" placeholder="https://...">
+  </div>
+  <div class="form-actions">
+   <button class="save" id="saveLevel" type="submit">Añadir nivel</button>
+   <button class="cancel" id="cancelEdit" type="button" hidden>Cancelar edición</button>
+  </div>
+ </form>
 </section>
 
 <section class="panel">
-  <h2>Niveles registrados</h2>
-  <div class="count" id="count">0 niveles</div>
-  <div class="level-list" id="levelList"></div>
+ <h2>Niveles registrados</h2>
+ <div class="count" id="count">0 niveles</div>
+ <div class="level-list" id="levelList"></div>
+</section>
+
+<!-- COMPLETIONS -->
+<section class="panel">
+ <h2 id="completionTitle">Registrar completion</h2>
+
+ <form id="completionForm">
+  <div class="field">
+   <label for="completionPlayer">Jugador</label>
+   <select id="completionPlayer" required>
+    <option value="">Selecciona un jugador</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label for="completionLevel">Nivel completado</label>
+   <select id="completionLevel" required>
+    <option value="">Selecciona un nivel</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label for="completionVideo">Vídeo de la completion</label>
+   <input id="completionVideo" type="url" placeholder="https://...">
+  </div>
+
+  <div class="field">
+   <label for="completionImage">Imagen de evidencia (opcional)</label>
+   <input id="completionImage" type="url" placeholder="https://...">
+  </div>
+
+  <div class="field">
+   <label for="completionDate">Fecha</label>
+   <input id="completionDate" type="date">
+  </div>
+
+  <div class="form-actions">
+   <button class="save" type="submit" id="saveCompletion">Registrar completion</button>
+   <button class="cancel" type="button" id="cancelCompletion" hidden>Cancelar edición</button>
+  </div>
+ </form>
+</section>
+
+<section class="panel">
+ <h2>Completions registradas</h2>
+ <div class="count" id="completionCount">0 completions</div>
+ <div class="level-list" id="completionList"></div>
+ <div class="form-actions" style="margin-top:14px">
+  <button class="publish" id="publishCompletions">Publicar completions y recalcular puntos</button>
+ </div>
 </section>
 
 </main>
 
 <script>
-const PUBLIC_URL = "./list.html";
-const PUBLISH_ENDPOINT = "/api/publish";
+const PUBLIC_URL="./list.html";
+const PUBLISH_ENDPOINT="/api/publish";
+const COMPLETIONS_ENDPOINT="/api/completions";
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-let levels = [];
-let editingId = null;
-let nextId = 1;
-let loaded = false;
+let levels=[];
+let players=[];
+let completions=[];
+let editingId=null;
+let editingCompletionId=null;
+let nextId=1;
+let loaded=false;
+let completionDataLoaded=false;
 
-function setStatus(message, type = "") {
-  $("status").textContent = message;
-  $("status").className = "status " + type;
+function setStatus(message,type=""){
+ $("status").textContent=message;
+ $("status").className="status "+type;
 }
 
-function safeUrl(value) {
-  if (!value) return "";
-  try {
-    const url = new URL(value);
-    return ["https:", "http:"].includes(url.protocol)
-      ? url.href : "";
-  } catch {
-    return "";
-  }
+function safeUrl(value){
+ if(!value)return "";
+ try{
+  const url=new URL(value);
+  return ["https:","http:"].includes(url.protocol)?url.href:"";
+ }catch{return ""}
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[c]);
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
-function normalizePositions() {
-  levels.sort((a, b) => a.position - b.position);
-  levels.forEach((level, index) => {
-    level.position = index + 1;
-  });
+function calcularPuntos(position){
+ if(position===1)return 50;
+ if(position>=2&&position<=5)return 35;
+ if(position>=6&&position<=10)return 25;
+ if(position>=11&&position<=25)return 20;
+ if(position>=26)return 10;
+ return 0;
 }
 
-async function loadLevels() {
-  try {
-    const response = await fetch("./levels.json", {
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      throw new Error("No se pudo leer levels.json.");
-    }
-
-    const data = await response.json();
-
-    if (!data || !Array.isArray(data.levels)) {
-      throw new Error("El formato de levels.json no es válido.");
-    }
-
-    levels = data.levels.map((level, index) => ({
-      _id: nextId++,
-      position: Number(level.position) || index + 1,
-      name: String(level.name || ""),
-      creator: String(level.creator || ""),
-      verifier: String(level.verifier || ""),
-      difficulty: String(level.difficulty || "EXTREME DEMON"),
-      cover: safeUrl(level.cover || level.image || ""),
-      video: safeUrl(level.video || "")
-    }));
-
-    normalizePositions();
-    loaded = true;
-    render();
-    setStatus("Niveles cargados correctamente.", "success");
-
-  } catch (error) {
-    loaded = false;
-    levels = [];
-    render();
-    setStatus(
-      "No se pudieron cargar los niveles. " + error.message,
-      "error"
-    );
-  }
+function normalizePositions(){
+ levels.sort((a,b)=>a.position-b.position);
+ levels.forEach((level,index)=>level.position=index+1);
 }
 
-function render() {
-  const sorted = levels.slice().sort(
-    (a, b) => a.position - b.position
-  );
+async function loadLevels(){
+ try{
+  const response=await fetch("./levels.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("No se pudo leer levels.json.");
 
-  $("count").textContent =
-    sorted.length + (sorted.length === 1 ? " nivel" : " niveles");
+  const data=await response.json();
+  if(!data||!Array.isArray(data.levels))
+   throw new Error("Formato de niveles inválido.");
 
-  if (!sorted.length) {
-    $("levelList").innerHTML =
-      '<div class="empty">No hay niveles registrados.</div>';
-    return;
-  }
+  levels=data.levels.map((level,index)=>({
+   _id:nextId++,
+   position:Number(level.position)||index+1,
+   name:String(level.name||""),
+   creator:String(level.creator||""),
+   verifier:String(level.verifier||""),
+   difficulty:String(level.difficulty||"EXTREME DEMON"),
+   cover:safeUrl(level.cover||level.image||""),
+   video:safeUrl(level.video||"")
+  }));
 
-  $("levelList").innerHTML = sorted.map(level => `
-    <article class="level">
-      <img
-        class="cover"
-        src="${escapeHTML(level.cover || "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=")}"
-        alt="Portada de ${escapeHTML(level.name)}"
-        loading="lazy"
-        onerror="this.style.visibility='hidden'"
-      >
-
-      <div class="rank">#${level.position}</div>
-
-      <div class="info">
-        <strong>${escapeHTML(level.name)}</strong>
-        <small>
-          ${escapeHTML(level.difficulty)}<br>
-          Creador: ${escapeHTML(level.creator)}
-        </small>
-      </div>
-
-      <div class="level-buttons">
-        <button type="button" data-move="-1" data-id="${level._id}"
-          aria-label="Subir nivel"
-          ${level.position === 1 ? "disabled" : ""}>⬆️</button>
-
-        <button type="button" data-move="1" data-id="${level._id}"
-          aria-label="Bajar nivel"
-          ${level.position === levels.length ? "disabled" : ""}>⬇️</button>
-
-        <button type="button" data-edit="${level._id}">Editar</button>
-
-        <button type="button" class="delete"
-          data-delete="${level._id}">Eliminar</button>
-      </div>
-    </article>
-  `).join("");
-}
-
-function resetForm() {
-  $("levelForm").reset();
-  $("preview").style.display = "none";
-  $("preview").removeAttribute("src");
-  editingId = null;
-  $("formTitle").textContent = "Añadir nivel";
-  $("saveLevel").textContent = "Añadir nivel";
-  $("cancelEdit").hidden = true;
-}
-
-$("cover").addEventListener("input", () => {
-  const url = safeUrl($("cover").value.trim());
-  const preview = $("preview");
-
-  if (!url) {
-    preview.style.display = "none";
-    preview.removeAttribute("src");
-    return;
-  }
-
-  preview.onload = () => preview.style.display = "block";
-  preview.onerror = () => preview.style.display = "none";
-  preview.src = url;
-});
-
-$("levelForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  if (!loaded) {
-    setStatus(
-      "Primero debes cargar correctamente levels.json.",
-      "error"
-    );
-    return;
-  }
-
-  const name = $("name").value.trim();
-  const creator = $("creator").value.trim();
-  const position = Number($("position").value);
-  const coverText = $("cover").value.trim();
-  const videoText = $("video").value.trim();
-
-  if (!name || !creator ||
-      !Number.isInteger(position) || position < 1) {
-    setStatus("Comprueba el nombre, creador y posición.", "error");
-    return;
-  }
-
-  if (coverText && !safeUrl(coverText)) {
-    setStatus("La URL de la portada no es válida.", "error");
-    return;
-  }
-
-  if (videoText && !safeUrl(videoText)) {
-    setStatus("La URL del vídeo no es válida.", "error");
-    return;
-  }
-
-  const values = {
-    position,
-    name,
-    creator,
-    verifier: $("verifier").value.trim() || "Por confirmar",
-    difficulty: $("difficulty").value,
-    cover: safeUrl(coverText),
-    video: safeUrl(videoText)
-  };
-
-  if (editingId !== null) {
-    const index = levels.findIndex(
-      level => level._id === editingId
-    );
-
-    if (index === -1) return;
-
-    levels[index] = { ...levels[index], ...values };
-    normalizePositions();
-
-    setStatus(
-      "Nivel editado. Recuerda publicar para guardar los cambios."
-    );
-
-  } else {
-    const insertionPosition = Math.min(position, levels.length + 1);
-
-    levels.forEach(level => {
-      if (level.position >= insertionPosition) {
-        level.position++;
-      }
-    });
-
-    levels.push({
-      _id: nextId++,
-      ...values,
-      position: insertionPosition
-    });
-
-    normalizePositions();
-
-    setStatus(
-      "Nivel insertado. Publica para guardar los cambios."
-    );
-  }
-
-  resetForm();
+  normalizePositions();
+  loaded=true;
   render();
+  setStatus("Niveles cargados correctamente.","success");
+ }catch(error){
+  loaded=false;
+  levels=[];
+  render();
+  setStatus(error.message,"error");
+ }
+}
+
+async function loadCompletionData(){
+ try{
+  const [pResponse,cResponse]=await Promise.all([
+   fetch("./players.json",{cache:"no-store"}),
+   fetch("./completions.json",{cache:"no-store"})
+  ]);
+
+  if(!pResponse.ok)throw new Error("No se pudo leer players.json.");
+  if(!cResponse.ok)throw new Error("No se pudo leer completions.json.");
+
+  const pData=await pResponse.json();
+  const cData=await cResponse.json();
+
+  if(!Array.isArray(pData.players)||!Array.isArray(cData.completions))
+   throw new Error("Formato de jugadores o completions inválido.");
+
+  players=pData.players;
+  completions=cData.completions.map((item,index)=>({
+   ...item,
+   id:item.id||"completion_loaded_"+index
+  }));
+
+  completionDataLoaded=true;
+  renderCompletionOptions();
+  renderCompletions();
+ }catch(error){
+  completionDataLoaded=false;
+  setStatus("No se pudieron cargar las completions: "+error.message,"error");
+ }
+}
+
+function render(){
+ const sorted=levels.slice().sort((a,b)=>a.position-b.position);
+
+ $("count").textContent=sorted.length+(sorted.length===1?" nivel":" niveles");
+
+ if(!sorted.length){
+  $("levelList").innerHTML='<div class="empty">No hay niveles registrados.</div>';
+  renderCompletionOptions();
+  return;
+ }
+
+ $("levelList").innerHTML=sorted.map(level=>`
+  <article class="level">
+   <img class="cover"
+    src="${escapeHTML(level.cover||"data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=")}"
+    alt="Portada" onerror="this.style.visibility='hidden'">
+   <div class="rank">#${level.position}</div>
+   <div class="info">
+    <strong>${escapeHTML(level.name)}</strong>
+    <small>${escapeHTML(level.difficulty)}<br>Creador: ${escapeHTML(level.creator)}</small>
+   </div>
+   <div class="level-buttons">
+    <button type="button" data-move="-1" data-id="${level._id}" ${level.position===1?"disabled":""}>⬆️</button>
+    <button type="button" data-move="1" data-id="${level._id}" ${level.position===levels.length?"disabled":""}>⬇️</button>
+    <button type="button" data-edit="${level._id}">Editar</button>
+    <button type="button" class="delete" data-delete="${level._id}">Eliminar</button>
+   </div>
+  </article>
+ `).join("");
+
+ renderCompletionOptions();
+}
+
+function renderCompletionOptions(){
+ const playerSelect=$("completionPlayer");
+ const levelSelect=$("completionLevel");
+
+ const oldPlayer=playerSelect.value;
+ const oldLevel=levelSelect.value;
+
+ playerSelect.innerHTML='<option value="">Selecciona un jugador</option>'+
+  players.map(player=>{
+   const name=typeof player==="string"?player:player.name;
+   return `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`;
+  }).join("");
+
+ levelSelect.innerHTML='<option value="">Selecciona un nivel</option>'+
+  levels.slice().sort((a,b)=>a.position-b.position).map(level=>
+   `<option value="${escapeHTML(level.name)}">${escapeHTML("#"+level.position+" - "+level.name)}</option>`
+  ).join("");
+
+ if(players.some(p=>(typeof p==="string"?p:p.name)===oldPlayer))
+  playerSelect.value=oldPlayer;
+ if(levels.some(l=>l.name===oldLevel))
+  levelSelect.value=oldLevel;
+}
+
+function renderCompletions(){
+ $("completionCount").textContent=completions.length+
+  (completions.length===1?" completion":" completions");
+
+ if(!completions.length){
+  $("completionList").innerHTML='<div class="empty">Todavía no hay completions registradas.</div>';
+  return;
+ }
+
+ $("completionList").innerHTML=completions.slice().reverse().map(item=>{
+  const level=levels.find(l=>l.name===item.level);
+  const position=level?level.position:Number(item.position)||0;
+  const points=calcularPuntos(position);
+
+  return `
+   <article class="level">
+    <div class="info">
+     <strong>${escapeHTML(item.player)}</strong>
+     <small>
+      ${escapeHTML(item.level)}<br>
+      Puesto actual: #${position||"?"}<br>
+      <span class="points">${points} puntos</span><br>
+      ${escapeHTML(item.date||"")}
+     </small>
+    </div>
+    <div class="level-buttons">
+     <button type="button" data-completion-edit="${escapeHTML(item.id)}">Editar</button>
+     <button type="button" class="delete" data-completion-delete="${escapeHTML(item.id)}">Eliminar</button>
+    </div>
+   </article>
+  `;
+ }).join("");
+}
+
+function resetForm(){
+ $("levelForm").reset();
+ $("preview").style.display="none";
+ $("preview").removeAttribute("src");
+ editingId=null;
+ $("formTitle").textContent="Añadir nivel";
+ $("saveLevel").textContent="Añadir nivel";
+ $("cancelEdit").hidden=true;
+}
+
+function resetCompletionForm(){
+ $("completionForm").reset();
+ editingCompletionId=null;
+ $("completionTitle").textContent="Registrar completion";
+ $("saveCompletion").textContent="Registrar completion";
+ $("cancelCompletion").hidden=true;
+}
+
+$("cover").addEventListener("input",()=>{
+ const url=safeUrl($("cover").value.trim());
+ const preview=$("preview");
+ if(!url){
+  preview.style.display="none";
+  preview.removeAttribute("src");
+  return;
+ }
+ preview.onload=()=>preview.style.display="block";
+ preview.onerror=()=>preview.style.display="none";
+ preview.src=url;
 });
 
-$("cancelEdit").addEventListener("click", resetForm);
+$("levelForm").addEventListener("submit",event=>{
+ event.preventDefault();
 
-$("levelList").addEventListener("click", event => {
-  const button = event.target.closest("button");
-  if (!button) return;
+ if(!loaded){
+  setStatus("No se han cargado los niveles.","error");
+  return;
+ }
 
-  const id = Number(
-    button.dataset.id ||
-    button.dataset.edit ||
-    button.dataset.delete
-  );
+ const name=$("name").value.trim();
+ const creator=$("creator").value.trim();
+ const position=Number($("position").value);
+ const coverText=$("cover").value.trim();
+ const videoText=$("video").value.trim();
 
-  const index = levels.findIndex(level => level._id === id);
-  if (index < 0) return;
+ if(!name||!creator||!Number.isInteger(position)||position<1){
+  setStatus("Comprueba el nombre, creador y posición.","error");
+  return;
+ }
 
-  if (button.hasAttribute("data-move")) {
-    const direction = Number(button.dataset.move);
-    const targetPosition = levels[index].position + direction;
+ if(coverText&&!safeUrl(coverText)){
+  setStatus("URL de portada inválida.","error");return;
+ }
+ if(videoText&&!safeUrl(videoText)){
+  setStatus("URL de vídeo inválida.","error");return;
+ }
 
-    const neighbor = levels.find(
-      level => level.position === targetPosition
-    );
+ const values={
+  position,name,creator,
+  verifier:$("verifier").value.trim()||"Por confirmar",
+  difficulty:$("difficulty").value,
+  cover:safeUrl(coverText),
+  video:safeUrl(videoText)
+ };
 
-    if (!neighbor) return;
+ if(editingId!==null){
+  const index=levels.findIndex(l=>l._id===editingId);
+  if(index===-1)return;
+  levels[index]={...levels[index],...values};
+  normalizePositions();
+  setStatus("Nivel editado. Publica los niveles para guardar.");
+ }else{
+  const insertion=Math.min(position,levels.length+1);
+  levels.forEach(l=>{if(l.position>=insertion)l.position++;});
+  levels.push({_id:nextId++,...values,position:insertion});
+  normalizePositions();
+  setStatus("Nivel añadido. Publica los niveles para guardar.");
+ }
 
-    const currentPosition = levels[index].position;
-    levels[index].position = neighbor.position;
-    neighbor.position = currentPosition;
-
-    normalizePositions();
-    render();
-
-    setStatus(
-      "Posiciones actualizadas. Publica para guardar los cambios."
-    );
-  }
-
-  if (button.hasAttribute("data-edit")) {
-    const level = levels[index];
-    editingId = level._id;
-
-    $("name").value = level.name;
-    $("position").value = level.position;
-    $("creator").value = level.creator;
-    $("verifier").value =
-      level.verifier === "Por confirmar" ? "" : level.verifier;
-    $("difficulty").value = level.difficulty;
-    $("cover").value = level.cover;
-    $("video").value = level.video;
-
-    $("formTitle").textContent = "Editar nivel";
-    $("saveLevel").textContent = "Guardar cambios";
-    $("cancelEdit").hidden = false;
-
-    if (level.cover) {
-      $("preview").src = level.cover;
-      $("preview").style.display = "block";
-    } else {
-      $("preview").style.display = "none";
-      $("preview").removeAttribute("src");
-    }
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  if (button.hasAttribute("data-delete")) {
-    if (!confirm(`¿Eliminar "${levels[index].name}"?`)) return;
-
-    levels.splice(index, 1);
-    normalizePositions();
-    render();
-
-    setStatus(
-      "Nivel eliminado. Publica para guardar los cambios."
-    );
-
-    if (editingId === id) resetForm();
-  }
+ resetForm();
+ render();
+ renderCompletions();
 });
 
-$("viewPublic").addEventListener("click", () => {
-  window.open(PUBLIC_URL, "_blank", "noopener,noreferrer");
+$("cancelEdit").addEventListener("click",resetForm);
+
+$("levelList").addEventListener("click",event=>{
+ const button=event.target.closest("button");
+ if(!button)return;
+
+ const id=Number(button.dataset.id||button.dataset.edit||button.dataset.delete);
+ const index=levels.findIndex(l=>l._id===id);
+ if(index<0)return;
+
+ if(button.hasAttribute("data-move")){
+  const target=levels[index].position+Number(button.dataset.move);
+  const neighbor=levels.find(l=>l.position===target);
+  if(!neighbor)return;
+  const old=levels[index].position;
+  levels[index].position=neighbor.position;
+  neighbor.position=old;
+  normalizePositions();
+  render();
+  renderCompletions();
+  setStatus("Posiciones cambiadas. Publica los niveles y después las completions para actualizar sus puntos.");
+ }
+
+ if(button.hasAttribute("data-edit")){
+  const level=levels[index];
+  editingId=level._id;
+  $("name").value=level.name;
+  $("position").value=level.position;
+  $("creator").value=level.creator;
+  $("verifier").value=level.verifier==="Por confirmar"?"":level.verifier;
+  $("difficulty").value=level.difficulty;
+  $("cover").value=level.cover;
+  $("video").value=level.video;
+  $("formTitle").textContent="Editar nivel";
+  $("saveLevel").textContent="Guardar cambios";
+  $("cancelEdit").hidden=false;
+  if(level.cover){
+   $("preview").src=level.cover;
+   $("preview").style.display="block";
+  }else{
+   $("preview").style.display="none";
+   $("preview").removeAttribute("src");
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+
+ if(button.hasAttribute("data-delete")){
+  if(!confirm(`¿Eliminar "${levels[index].name}"?`))return;
+  const deletedName=levels[index].name;
+  levels.splice(index,1);
+  normalizePositions();
+  render();
+  renderCompletions();
+  setStatus("Nivel eliminado. Las completions asociadas deben revisarse antes de publicarlas.");
+  if(editingId===id)resetForm();
+ }
 });
 
-$("publish").addEventListener("click", async () => {
-  if (!loaded) {
-    setStatus(
-      "No se puede publicar: los datos no están cargados.",
-      "error"
-    );
-    return;
-  }
+$("completionForm").addEventListener("submit",event=>{
+ event.preventDefault();
 
-  const adminPassword = prompt(
-    "Introduce la contraseña de administrador para publicar:"
-  );
+ if(!loaded||!completionDataLoaded){
+  setStatus("No se han cargado todos los datos necesarios.","error");
+  return;
+ }
 
-  if (adminPassword === null || adminPassword.length === 0) {
-    setStatus("Publicación cancelada.");
-    return;
-  }
+ const player=$("completionPlayer").value;
+ const levelName=$("completionLevel").value;
+ const videoText=$("completionVideo").value.trim();
+ const imageText=$("completionImage").value.trim();
+ const date=$("completionDate").value;
 
-  $("publish").disabled = true;
-  setStatus("Enviando cambios al servicio de publicación...");
+ if(!player||!levelName){
+  setStatus("Selecciona un jugador y un nivel.","error");return;
+ }
+ if(videoText&&!safeUrl(videoText)){
+  setStatus("URL del vídeo inválida.","error");return;
+ }
+ if(imageText&&!safeUrl(imageText)){
+  setStatus("URL de imagen inválida.","error");return;
+ }
 
-  try {
-    const payload = {
-      levels: levels
-        .slice()
-        .sort((a, b) => a.position - b.position)
-        .map(({ _id, ...level }) => level),
-      password: adminPassword
-    };
+ const level=levels.find(l=>l.name===levelName);
+ if(!level)return;
 
-    const response = await fetch(PUBLISH_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
+ const values={
+  player,
+  level:level.name,
+  position:level.position,
+  points:calcularPuntos(level.position),
+  video:safeUrl(videoText),
+  evidenceImage:safeUrl(imageText),
+  date:date||new Date().toISOString().slice(0,10)
+ };
 
-    if (!response.ok) {
-      let detail = "";
+ if(editingCompletionId!==null){
+  const index=completions.findIndex(c=>String(c.id)===String(editingCompletionId));
+  if(index===-1)return;
+  completions[index]={...completions[index],...values};
+  setStatus("Completion editada. Publica las completions para guardar.");
+ }else{
+  completions.push({
+   id:"completion_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
+   ...values
+  });
+  setStatus("Completion añadida. Publica las completions para guardar.");
+ }
 
-      try {
-        const result = await response.json();
-        detail = result.message || result.error || "";
-      } catch {}
-
-      throw new Error(
-        detail ||
-        (response.status === 404
-          ? "Todavía falta configurar el servicio de publicación."
-          : "El servidor rechazó la publicación (HTTP " +
-            response.status + ").")
-      );
-    }
-
-    setStatus(
-      "Solicitud aceptada. Comprueba el despliegue y la página pública.",
-      "success"
-    );
-
-  } catch (error) {
-    setStatus(
-      error.message +
-      " Los cambios podrían no haberse guardado.",
-      "error"
-    );
-  } finally {
-    $("publish").disabled = false;
-  }
+ resetCompletionForm();
+ renderCompletions();
 });
 
-loadLevels();
-</script>
+$("cancelCompletion").addEventListener("click",resetCompletionForm);
 
-</body>
-</html>
+$("completionList").addEventListener("click",event=>{
+ const button=event.target.closest("button");
+ if(!button)return;
+
+ const id=button.dataset.completionEdit||button.dataset.completionDelete;
+ if(!id)return;
+
+ const index=completions.findIndex(c=>String(c.id)===String(id));
+ if(index<0)return;
+
+ if(button.hasAttribute("data-completion-edit")){
+  const item=completions[index];
+  $("completionPlayer").value=item.player;
+  $("completionLevel").value=item.level;
+  $("completionVideo").value=item.video||"";
+  $("completionImage").value=item.evidenceImage||"";
+  $("completionDate").value=item.date||"";
+  editingCompletionId=item.id;
+  $("completionTitle").textContent="Editar completion";
+  $("saveCompletion").textContent="Guardar cambios";
+  $("cancelCompletion").hidden=false;
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+ }
+
+ if(button.hasAttribute("data-completion-delete")){
+  if(!confirm("¿Eliminar esta completion?"))return;
+  completions.splice(index,1);
+  renderCompletions();
+  if(String(editingCompletionId)===String(id))resetCompletionForm();
+  setStatus("Completion eliminada. Publica para guardar y recalcular.");
+ }
+});
+
+async function askPassword(){
+ const password=prompt("Introduce la contraseña de administrador:");
+ return password;
+}
+
+$("publish").addEventListener("click",async()=>{
+ if(!loaded){
+  setStatus("No se pueden publicar los nivel
