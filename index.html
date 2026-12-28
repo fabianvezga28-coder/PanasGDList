@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,65 +5,120 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PanasGDList</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .hero {
+      text-align: center;
+      padding: 75px 20px 55px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 7vw, 58px);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: #a18aff;
+    }
+
+    .hero p {
+      color: #929bb1;
+      max-width: 550px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .home-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      max-width: 950px;
+      margin: 20px auto 60px;
+      padding: 0 18px;
+    }
+
+    .home-card {
+      display: block;
+      padding: 25px;
+      background: #111625;
+      border: 1px solid #222b40;
+      border-radius: 14px;
+      text-decoration: none;
+      color: #f5f6ff;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .home-card:hover {
+      transform: translateY(-4px);
+      border-color: #8265ff;
+    }
+
+    .home-card h2 {
+      margin-top: 0;
+      color: #b9a8ff;
+      font-size: 20px;
+    }
+
+    .home-card p {
+      color: #929bb1;
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+
+    .home-footer {
+      text-align: center;
+      color: #929bb1;
+      padding: 25px;
+      border-top: 1px solid #222b40;
+    }
+  </style>
 </head>
+
 <body>
-
-  <header class="header">
-    <a href="index.html" class="logo">Panas<span>GD</span>List</a>
-
+  <header class="topbar">
+    <a href="index.html" class="logo">PanasGDList</a>
     <nav>
+      <a href="index.html">Inicio</a>
       <a href="list.html">Lista</a>
       <a href="ranking.html">Ranking</a>
-      <a href="completions.html">Completaciones</a>
+      <a href="completions.html">Completions</a>
       <a href="players.html">Jugadores</a>
-      <a href="login.html" class="login-link">Entrar</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <p class="tag">GEOMETRY DASH COMMUNITY</p>
-
-      <h1>Welcome to<br><span>PanasGDList</span></h1>
-
-      <p class="description">
-        La comunidad donde los jugadores demuestran
-        su habilidad y registran sus completaciones.
+      <h1>Panas<span>GDList</span></h1>
+      <p>
+        La lista de completions de nuestra comunidad de Geometry Dash.
+        Registra tus logros, suma puntos y escala en el ranking.
       </p>
-
-      <div class="hero-buttons">
-        <a href="list.html" class="primary-button">Ver la lista</a>
-        <a href="ranking.html" class="secondary-button">Ver ranking</a>
-      </div>
     </section>
 
-    <section class="sections">
-      <a href="list.html" class="section-card">
-        <h2>La Lista</h2>
-        <p>Explora los niveles de la comunidad.</p>
+    <section class="home-links">
+      <a href="list.html" class="home-card">
+        <h2>Lista de niveles</h2>
+        <p>Explora los Hard, Insane y Extreme Demons completados.</p>
       </a>
 
-      <a href="ranking.html" class="section-card">
+      <a href="ranking.html" class="home-card">
         <h2>Ranking</h2>
-        <p>Descubre quiénes lideran la clasificación.</p>
+        <p>Descubre quién tiene más puntos en la comunidad.</p>
       </a>
 
-      <a href="completions.html" class="section-card">
-        <h2>Últimas completaciones</h2>
-        <p>Observa los nuevos logros de los jugadores.</p>
+      <a href="completions.html" class="home-card">
+        <h2>Últimas completions</h2>
+        <p>Consulta las nuevas completions y sus evidencias.</p>
       </a>
 
-      <a href="players.html" class="section-card">
+      <a href="players.html" class="home-card">
         <h2>Jugadores</h2>
-        <p>Busca perfiles y revisa sus estadísticas.</p>
+        <p>Encuentra los perfiles y el historial de los jugadores.</p>
       </a>
     </section>
   </main>
 
-  <footer>
-    <p>© 2026 PanasGDList</p>
-    <p>Una comunidad de Geometry Dash.</p>
+  <footer class="home-footer">
+    PanasGDList · Comunidad de Geometry Dash
   </footer>
-
 </body>
 </html>
