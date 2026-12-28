@@ -1,186 +1,169 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Completions | PanasGDList</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .completion-list {
-      display: grid;
-      gap: 18px;
-      margin-top: 25px;
-    }
-
-    .completion-card {
-      padding: 16px;
-      background: #111625;
-      border: 1px solid #222b40;
-      border-radius: 14px;
-    }
-
-    .completion-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .completion-cover {
-      width: 145px;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 9px;
-      background: #080b14;
-    }
-
-    .completion-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .completion-info h3 {
-      margin: 0 0 8px;
-      overflow-wrap: anywhere;
-    }
-
-    .completion-info p {
-      color: #929bb1;
-      margin: 5px 0;
-    }
-
-    .completion-evidence {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 9px 13px;
-      background: #8265ff;
-      color: white;
-      text-decoration: none;
-      border-radius: 8px;
-    }
-
-    .difficulty {
-      display: inline-block;
-      margin-top: 5px;
-      padding: 5px 9px;
-      background: #29243f;
-      color: #c5b5ff;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .empty {
-      padding: 40px 15px;
-      text-align: center;
-      color: #929bb1;
-      background: #111625;
-      border-radius: 14px;
-    }
-
-    @media(max-width: 500px) {
-      .completion-cover {
-        width: 105px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>Completions | PanasGDList</title>
+<style>
+:root{
+ --bg:#080b14;--panel:#111625;--text:#f5f6ff;
+ --muted:#929bb1;--primary:#8265ff;--border:#222b40;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:24px 16px;background:#0b0f1b;border-bottom:2px solid var(--primary)}
+.header-inner,main{max-width:850px;margin:auto}
+h1{margin:0;font-size:clamp(26px,6vw,36px)}
+h1 span{color:var(--primary)}
+.subtitle{color:var(--muted);font-size:13px;margin-top:7px}
+main{padding:20px 14px 45px}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+nav a{padding:10px 13px;background:#192238;border:1px solid #303b55;border-radius:8px;color:white;text-decoration:none;font-size:13px}
+.panel{padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:13px;margin-bottom:16px}
+h2{margin:0 0 15px;font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:15px}
+.stat{background:#090d18;padding:14px;border-radius:10px}
+.stat strong{display:block;font-size:23px;color:var(--primary)}
+.stat small{color:var(--muted)}
+.completions{display:grid;gap:13px}
+.completion{background:#090d18;border:1px solid var(--border);border-radius:11px;overflow:hidden}
+.completion-content{padding:14px}
+.completion h3{margin:0 0 9px;font-size:18px;overflow-wrap:anywhere}
+.level{color:#b6a7ff;font-weight:bold;margin-bottom:9px}
+.details{color:var(--muted);font-size:13px;line-height:1.6}
+.evidence{display:block;width:100%;max-height:330px;object-fit:contain;background:#05070d}
+.video-link{display:inline-block;margin-top:12px;padding:10px 13px;border-radius:8px;background:#292047;color:white;text-decoration:none;font-size:13px}
+.empty,.status{padding:14px;background:#090d18;border-radius:9px;color:var(--muted);font-size:13px;line-height:1.5}
+.status.error{color:#ff8794}
+.status.success{color:#9ce9b0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
 </head>
-
 <body>
-  <header class="topbar">
-    <a href="index.html" class="logo">PanasGDList</a>
-    <nav>
-      <a href="index.html">Inicio</a>
-      <a href="list.html">Lista</a>
-      <a href="ranking.html">Ranking</a>
-      <a href="completions.html">Completions</a>
-      <a href="players.html">Jugadores</a>
-    </nav>
-  </header>
 
-  <main class="page-content">
-    <div class="page-heading">
-      <h1>Últimas completions</h1>
-      <p>Las últimas hazañas de la comunidad.</p>
-    </div>
+<header>
+ <div class="header-inner">
+  <h1>Panas<span>GD</span>List</h1>
+  <p class="subtitle">Últimas completaciones aprobadas</p>
+ </div>
+</header>
 
-    <section id="completionList" class="completion-list">
-      <div class="empty">Cargando completions...</div>
-    </section>
-  </main>
+<main>
+<nav>
+ <a href="index.html">Inicio</a>
+ <a href="list.html">Lista</a>
+ <a href="ranking.html">Ranking</a>
+ <a href="players.html">Jugadores</a>
+</nav>
 
-  <script>
-    const container = document.getElementById("completionList");
+<section class="panel">
+ <h2>Últimas completions</h2>
+ <div class="stats">
+  <div class="stat">
+   <strong id="total">0</strong>
+   <small>Completions registradas</small>
+  </div>
+  <div class="stat">
+   <strong id="players">0</strong>
+   <small>Jugadores participantes</small>
+  </div>
+ </div>
+ <div id="status" class="status">Cargando completions...</div>
+</section>
 
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
-    }
+<section class="panel">
+ <div class="completions" id="completions"></div>
+</section>
+</main>
 
-    function safeUrl(value) {
-      try {
-        const url = new URL(value);
-        if (url.protocol === "https:" || url.protocol === "http:") {
-          return url.href;
-        }
-      } catch (error) {}
-      return "";
-    }
+<footer>PanasGDList · Registro de completaciones</footer>
 
-    async function loadCompletions() {
-      try {
-        const response = await fetch("./levels.json?t=" + Date.now());
-        if (!response.ok) throw new Error();
+<script>
+const $=id=>document.getElementById(id);
 
-        const data = await response.json();
-        const levels = Array.isArray(data.levels) ? data.levels : [];
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
 
-        const completions = levels
-          .filter(level => level.player)
-          .slice()
-          .reverse();
+function safeUrl(value){
+ try{
+  const url=new URL(value);
+  if(url.protocol==="https:"||url.protocol==="http:")return url.href;
+ }catch{}
+ return "";
+}
 
-        if (!completions.length) {
-          container.innerHTML =
-            '<div class="empty">Todavía no hay completions publicadas.</div>';
-          return;
-        }
+function formatDate(value){
+ if(!value)return "Fecha no disponible";
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return "Fecha no disponible";
+ return date.toLocaleDateString("es-CO",{
+  year:"numeric",month:"long",day:"numeric"
+ });
+}
 
-        container.innerHTML = completions.map(level => {
-          const cover = safeUrl(level.cover || level.image);
-          const video = safeUrl(level.video);
+async function loadCompletions(){
+ try{
+  const response=await fetch("./completions.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("No se pudo cargar completions.json");
 
-          const image = cover
-            ? `<img class="completion-cover" src="${escapeHTML(cover)}" alt="Portada">`
-            : '<div class="completion-cover"></div>';
+  const data=await response.json();
+  if(!Array.isArray(data.completions)){
+   throw new Error("El archivo de completions no tiene el formato correcto.");
+  }
 
-          return `
-            <article class="completion-card">
-              <div class="completion-top">
-                ${image}
-                <div class="completion-info">
-                  <h3>${escapeHTML(level.name)}</h3>
-                  <p>Jugador: ${escapeHTML(level.player)}</p>
-                  <p>Verificador: ${escapeHTML(level.verifier)}</p>
-                  <span class="difficulty">${escapeHTML(level.difficulty)}</span>
-                </div>
-              </div>
-              ${video ? `<a class="completion-evidence" href="${escapeHTML(video)}" target="_blank" rel="noopener noreferrer">Ver evidencia</a>` : ""}
-            </article>
-          `;
-        }).join("");
+  const completions=[...data.completions].sort((a,b)=>{
+   const dateA=new Date(a.date||0).getTime()||0;
+   const dateB=new Date(b.date||0).getTime()||0;
+   return dateB-dateA;
+  });
 
-      } catch (error) {
-        container.innerHTML =
-          '<div class="empty">No se pudieron cargar las completions.</div>';
-      }
-    }
+  $("total").textContent=completions.length;
+  $("players").textContent=new Set(
+   completions.map(c=>c.player).filter(Boolean)
+  ).size;
 
-    loadCompletions();
-  </script>
+  if(!completions.length){
+   $("completions").innerHTML=
+    '<div class="empty">Todavía no hay completions registradas.</div>';
+  }else{
+   $("completions").innerHTML=completions.map(c=>{
+    const image=safeUrl(c.evidenceImage);
+    const video=safeUrl(c.video);
+
+    return `
+     <article class="completion">
+      ${image?`<img class="evidence" src="${escapeHTML(image)}" alt="Evidencia de la completion" loading="lazy" onerror="this.style.display='none'">`:""}
+      <div class="completion-content">
+       <h3>${escapeHTML(c.player||"Jugador desconocido")}</h3>
+       <div class="level">${escapeHTML(c.level||"Nivel desconocido")}</div>
+       <div class="details">
+        Fecha: ${escapeHTML(formatDate(c.date))}<br>
+        Posición del nivel: ${escapeHTML(c.position??"No disponible")}<br>
+        Puntos: ${escapeHTML(c.points??0)} pts
+       </div>
+       ${video?`<a class="video-link" href="${escapeHTML(video)}" target="_blank" rel="noopener noreferrer">Ver vídeo de la completion ↗</a>`:""}
+      </div>
+     </article>
+    `;
+   }).join("");
+  }
+
+  $("status").textContent="Completions cargadas correctamente.";
+  $("status").className="status success";
+
+ }catch(error){
+  $("status").textContent=error.message;
+  $("status").className="status error";
+  $("completions").innerHTML=
+   '<div class="empty">No se pudieron mostrar las completions.</div>';
+ }
+}
+
+loadCompletions();
+</script>
 </body>
 </html>
