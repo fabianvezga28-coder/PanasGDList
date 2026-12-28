@@ -402,3 +402,83 @@ footer {
     font-size: 17px;
   }
 }
+.completion-list {
+  max-width: 850px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.completion-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 22px;
+}
+
+.completion-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.completion-top h2 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.completion-top p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.completion-top strong {
+  color: var(--text);
+}
+
+.completion-points {
+  color: #a894ff;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.evidence {
+  margin: 20px 0;
+}
+
+.evidence-placeholder {
+  min-height: 190px;
+  display: grid;
+  place-items: center;
+  background: #090d18;
+  border: 1px dashed #39415b;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.completion-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.verified {
+  color: #65d6a0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 450px) {
+  .completion-card {
+    padding: 16px;
+  }
+
+  .evidence-placeholder {
+    min-height: 150px;
+  }
+}
