@@ -1,80 +1,186 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Completaciones | PanasGDList</title>
+  <title>Completions | PanasGDList</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .completion-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .completion-card {
+      padding: 16px;
+      background: #111625;
+      border: 1px solid #222b40;
+      border-radius: 14px;
+    }
+
+    .completion-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .completion-cover {
+      width: 145px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 9px;
+      background: #080b14;
+    }
+
+    .completion-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .completion-info h3 {
+      margin: 0 0 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .completion-info p {
+      color: #929bb1;
+      margin: 5px 0;
+    }
+
+    .completion-evidence {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 9px 13px;
+      background: #8265ff;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .difficulty {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 5px 9px;
+      background: #29243f;
+      color: #c5b5ff;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .empty {
+      padding: 40px 15px;
+      text-align: center;
+      color: #929bb1;
+      background: #111625;
+      border-radius: 14px;
+    }
+
+    @media(max-width: 500px) {
+      .completion-cover {
+        width: 105px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-
-  <header class="header">
-    <a href="index.html" class="logo">Panas<span>GD</span>List</a>
-
+  <header class="topbar">
+    <a href="index.html" class="logo">PanasGDList</a>
     <nav>
+      <a href="index.html">Inicio</a>
       <a href="list.html">Lista</a>
       <a href="ranking.html">Ranking</a>
-      <a href="completions.html">Completaciones</a>
+      <a href="completions.html">Completions</a>
       <a href="players.html">Jugadores</a>
-      <a href="login.html" class="login-link">Entrar</a>
     </nav>
   </header>
 
   <main class="page-content">
-    <section class="page-heading">
-      <p class="tag">COMMUNITY ACTIVITY</p>
-      <h1>Últimas <span>completaciones</span></h1>
-      <p>Los logros más recientes de nuestra comunidad.</p>
-    </section>
+    <div class="page-heading">
+      <h1>Últimas completions</h1>
+      <p>Las últimas hazañas de la comunidad.</p>
+    </div>
 
-    <section class="completion-list">
-
-      <article class="completion-card">
-        <div class="completion-top">
-          <div>
-            <h2>Jugador Ejemplo</h2>
-            <p>Completó <strong>Trollmachine</strong></p>
-          </div>
-          <span class="completion-points">+50 PTS</span>
-        </div>
-
-        <div class="evidence">
-          <div class="evidence-placeholder">Evidencia pendiente</div>
-        </div>
-
-        <div class="completion-bottom">
-          <span class="difficulty extreme">Extreme Demon</span>
-          <span class="verified">✓ Verificado</span>
-        </div>
-      </article>
-
-      <article class="completion-card">
-        <div class="completion-top">
-          <div>
-            <h2>Jugador 2</h2>
-            <p>Completó <strong>Dark Odyssey</strong></p>
-          </div>
-          <span class="completion-points">+35 PTS</span>
-        </div>
-
-        <div class="evidence">
-          <div class="evidence-placeholder">Evidencia pendiente</div>
-        </div>
-
-        <div class="completion-bottom">
-          <span class="difficulty extreme">Extreme Demon</span>
-          <span class="verified">✓ Verificado</span>
-        </div>
-      </article>
-
+    <section id="completionList" class="completion-list">
+      <div class="empty">Cargando completions...</div>
     </section>
   </main>
 
-  <footer>
-    <p>© 2026 PanasGDList</p>
-    <p>Una comunidad de Geometry Dash.</p>
-  </footer>
+  <script>
+    const container = document.getElementById("completionList");
 
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function safeUrl(value) {
+      try {
+        const url = new URL(value);
+        if (url.protocol === "https:" || url.protocol === "http:") {
+          return url.href;
+        }
+      } catch (error) {}
+      return "";
+    }
+
+    async function loadCompletions() {
+      try {
+        const response = await fetch("./levels.json?t=" + Date.now());
+        if (!response.ok) throw new Error();
+
+        const data = await response.json();
+        const levels = Array.isArray(data.levels) ? data.levels : [];
+
+        const completions = levels
+          .filter(level => level.player)
+          .slice()
+          .reverse();
+
+        if (!completions.length) {
+          container.innerHTML =
+            '<div class="empty">Todavía no hay completions publicadas.</div>';
+          return;
+        }
+
+        container.innerHTML = completions.map(level => {
+          const cover = safeUrl(level.cover || level.image);
+          const video = safeUrl(level.video);
+
+          const image = cover
+            ? `<img class="completion-cover" src="${escapeHTML(cover)}" alt="Portada">`
+            : '<div class="completion-cover"></div>';
+
+          return `
+            <article class="completion-card">
+              <div class="completion-top">
+                ${image}
+                <div class="completion-info">
+                  <h3>${escapeHTML(level.name)}</h3>
+                  <p>Jugador: ${escapeHTML(level.player)}</p>
+                  <p>Verificador: ${escapeHTML(level.verifier)}</p>
+                  <span class="difficulty">${escapeHTML(level.difficulty)}</span>
+                </div>
+              </div>
+              ${video ? `<a class="completion-evidence" href="${escapeHTML(video)}" target="_blank" rel="noopener noreferrer">Ver evidencia</a>` : ""}
+            </article>
+          `;
+        }).join("");
+
+      } catch (error) {
+        container.innerHTML =
+          '<div class="empty">No se pudieron cargar las completions.</div>';
+      }
+    }
+
+    loadCompletions();
+  </script>
 </body>
 </html>
