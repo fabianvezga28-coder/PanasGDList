@@ -5,67 +5,133 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ranking | PanasGDList</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .ranking-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 16px;
+      background: #111625;
+      border: 1px solid #222b40;
+      border-radius: 13px;
+    }
+
+    .rank-number {
+      font-size: 23px;
+      font-weight: bold;
+      min-width: 38px;
+      text-align: center;
+      color: #b9a8ff;
+    }
+
+    .player-info {
+      flex: 1;
+      font-weight: bold;
+    }
+
+    .player-points {
+      color: #b9a8ff;
+      font-weight: bold;
+    }
+
+    .empty {
+      padding: 40px 15px;
+      text-align: center;
+      color: #929bb1;
+      background: #111625;
+      border-radius: 14px;
+    }
+  </style>
 </head>
+
 <body>
-
-  <header class="header">
-    <a href="index.html" class="logo">Panas<span>GD</span>List</a>
-
+  <header class="topbar">
+    <a href="index.html" class="logo">PanasGDList</a>
     <nav>
+      <a href="index.html">Inicio</a>
       <a href="list.html">Lista</a>
       <a href="ranking.html">Ranking</a>
-      <a href="completions.html">Completaciones</a>
+      <a href="completions.html">Completions</a>
       <a href="players.html">Jugadores</a>
-      <a href="login.html" class="login-link">Entrar</a>
     </nav>
   </header>
 
   <main class="page-content">
-    <section class="page-heading">
-      <p class="tag">PANASGD COMMUNITY</p>
-      <h1>Player <span>Ranking</span></h1>
-      <p>Los jugadores con más puntos de la comunidad.</p>
-    </section>
+    <div class="page-heading">
+      <h1>Ranking de jugadores</h1>
+      <p>Los jugadores con más puntos en PanasGDList.</p>
+    </div>
 
-    <section class="ranking-list">
-
-      <div class="player-row first">
-        <div class="rank-number">#1</div>
-        <div class="player-avatar">🥇</div>
-        <div class="player-info">
-          <h2>Jugador Ejemplo</h2>
-          <p>12 completaciones</p>
-        </div>
-        <div class="player-points">120 <small>PTS</small></div>
-      </div>
-
-      <div class="player-row">
-        <div class="rank-number">#2</div>
-        <div class="player-avatar">🥈</div>
-        <div class="player-info">
-          <h2>Jugador 2</h2>
-          <p>8 completaciones</p>
-        </div>
-        <div class="player-points">95 <small>PTS</small></div>
-      </div>
-
-      <div class="player-row">
-        <div class="rank-number">#3</div>
-        <div class="player-avatar">🥉</div>
-        <div class="player-info">
-          <h2>Jugador 3</h2>
-          <p>5 completaciones</p>
-        </div>
-        <div class="player-points">70 <small>PTS</small></div>
-      </div>
-
+    <section id="rankingList" class="ranking-list">
+      <div class="empty">Cargando ranking...</div>
     </section>
   </main>
 
-  <footer>
-    <p>© 2026 PanasGDList</p>
-    <p>Una comunidad de Geometry Dash.</p>
-  </footer>
+  <script>
+    const rankingList = document.getElementById("rankingList");
 
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    async function loadRanking() {
+      try {
+        const response = await fetch("./levels.json?t=" + Date.now());
+        if (!response.ok) throw new Error();
+
+        const data = await response.json();
+        const levels = Array.isArray(data.levels) ? data.levels : [];
+
+        const players = {};
+
+        levels.forEach(level => {
+          const name = String(level.player || "").trim();
+          if (!name) return;
+
+          if (!players[name]) {
+            players[name] = 0;
+          }
+
+          players[name] += Number(level.points) || 0;
+        });
+
+        const sorted = Object.entries(players)
+          .map(([name, points]) => ({ name, points }))
+          .sort((a, b) => b.points - a.points);
+
+        if (!sorted.length) {
+          rankingList.innerHTML =
+            '<div class="empty">Todavía no hay jugadores en el ranking.</div>';
+          return;
+        }
+
+        rankingList.innerHTML = sorted.map((player, index) => `
+          <article class="player-row">
+            <div class="rank-number">#${index + 1}</div>
+            <div class="player-info">${escapeHTML(player.name)}</div>
+            <div class="player-points">${player.points} pts</div>
+          </article>
+        `).join("");
+
+      } catch (error) {
+        rankingList.innerHTML =
+          '<div class="empty">No se pudo cargar el ranking.</div>';
+      }
+    }
+
+    loadRanking();
+  </script>
 </body>
 </html>
