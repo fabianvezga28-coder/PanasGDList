@@ -1,181 +1,331 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jugadores | PanasGDList</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .player-search {
-      width: 100%;
-      box-sizing: border-box;
-      margin-top: 20px;
-      padding: 13px;
-      border-radius: 9px;
-      border: 1px solid #222b40;
-      background: #111625;
-      color: #f5f6ff;
-      font-size: 15px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>Jugadores | PanasGDList</title>
 
-    .players-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 15px;
-      margin-top: 22px;
-    }
-
-    .profile-card {
-      padding: 20px;
-      background: #111625;
-      border: 1px solid #222b40;
-      border-radius: 14px;
-      text-align: center;
-    }
-
-    .profile-avatar {
-      width: 65px;
-      height: 65px;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: #29243f;
-      color: #c5b5ff;
-      font-size: 25px;
-      font-weight: bold;
-    }
-
-    .profile-card h3 {
-      margin: 8px 0;
-      overflow-wrap: anywhere;
-    }
-
-    .profile-card p {
-      color: #929bb1;
-      margin: 6px 0;
-    }
-
-    .empty {
-      padding: 40px 15px;
-      text-align: center;
-      color: #929bb1;
-      background: #111625;
-      border-radius: 14px;
-      margin-top: 20px;
-    }
-  </style>
+<style>
+:root{
+ --bg:#080b14;
+ --panel:#111625;
+ --text:#f5f6ff;
+ --muted:#929bb1;
+ --primary:#8265ff;
+ --border:#222b40;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:24px 16px;
+ background:#0b0f1b;
+ border-bottom:2px solid var(--primary);
+}
+.header-inner,main{max-width:850px;margin:auto}
+h1{margin:0;font-size:clamp(26px,6vw,36px)}
+h1 span{color:var(--primary)}
+.subtitle{color:var(--muted);font-size:13px;margin-top:7px}
+main{padding:20px 14px 45px}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+nav a,.back{
+ padding:10px 13px;
+ background:#192238;
+ border:1px solid #303b55;
+ border-radius:8px;
+ color:white;
+ text-decoration:none;
+ font-size:13px;
+}
+.panel{
+ padding:16px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:13px;
+ margin-bottom:16px;
+}
+h2{margin:0 0 15px;font-size:19px}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ margin-bottom:15px;
+}
+.stat{background:#090d18;padding:14px;border-radius:10px}
+.stat strong{display:block;font-size:23px;color:var(--primary)}
+.stat small{color:var(--muted)}
+.player-list{display:grid;gap:9px}
+.player{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:13px;
+ background:#090d18;
+ border:1px solid var(--border);
+ border-radius:10px;
+ cursor:pointer;
+}
+.player:active{background:#192238}
+.player-rank{font-weight:900;color:var(--primary);min-width:30px}
+.player-info{flex:1;min-width:0}
+.player-info strong{display:block;overflow-wrap:anywhere}
+.player-info small{display:block;color:var(--muted);margin-top:5px}
+.player-points{font-weight:900;color:#9ce9b0;white-space:nowrap}
+.profile-name{font-size:24px;margin-bottom:8px;overflow-wrap:anywhere}
+.profile-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+.completion{
+ padding:13px;
+ background:#090d18;
+ border:1px solid var(--border);
+ border-radius:9px;
+ margin-bottom:9px;
+}
+.completion strong{display:block;margin-bottom:7px}
+.completion small{color:var(--muted);line-height:1.6}
+.empty,.status{
+ padding:14px;
+ background:#090d18;
+ border-radius:9px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.5;
+}
+.status.error{color:#ff8794}
+.status.success{color:#9ce9b0}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:450px){
+ .panel{padding:12px}
+ .player{padding:10px;gap:7px}
+ .player-points{font-size:14px}
+}
+</style>
 </head>
 
 <body>
-  <header class="topbar">
-    <a href="index.html" class="logo">PanasGDList</a>
-    <nav>
-      <a href="index.html">Inicio</a>
-      <a href="list.html">Lista</a>
-      <a href="ranking.html">Ranking</a>
-      <a href="completions.html">Completions</a>
-      <a href="players.html">Jugadores</a>
-    </nav>
-  </header>
+<header>
+ <div class="header-inner">
+  <h1>Panas<span>GD</span>List</h1>
+  <p class="subtitle">Jugadores de la comunidad</p>
+ </div>
+</header>
 
-  <main class="page-content">
-    <div class="page-heading">
-      <h1>Jugadores</h1>
-      <p>Conoce a los jugadores de PanasGDList.</p>
-    </div>
+<main>
+<nav>
+ <a href="index.html">Inicio</a>
+ <a href="list.html">Lista</a>
+ <a href="ranking.html">Ranking</a>
+ <a href="completions.html">Completions</a>
+</nav>
 
-    <input
-      type="search"
-      id="searchPlayer"
-      class="player-search"
-      placeholder="Buscar jugador..."
-      autocomplete="off"
-    >
+<section id="listView">
+ <section class="panel">
+  <h2>Jugadores</h2>
+  <div class="stats">
+   <div class="stat">
+    <strong id="totalPlayers">0</strong>
+    <small>Jugadores registrados</small>
+   </div>
+   <div class="stat">
+    <strong id="totalCompletions">0</strong>
+    <small>Completions totales</small>
+   </div>
+  </div>
+  <div id="status" class="status">Cargando jugadores...</div>
+ </section>
 
-    <section id="playersGrid" class="players-grid">
-      <div class="empty">Cargando jugadores...</div>
-    </section>
-  </main>
+ <section class="panel">
+  <h2>Comunidad</h2>
+  <div id="playerList" class="player-list"></div>
+ </section>
+</section>
 
-  <script>
-    const grid = document.getElementById("playersGrid");
-    const search = document.getElementById("searchPlayer");
-    let players = [];
+<section id="profileView" class="hidden">
+ <button class="back" onclick="showList()">← Volver a jugadores</button>
 
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
-    }
+ <section class="panel" style="margin-top:15px">
+  <div class="profile-name" id="profileName"></div>
+  <div class="profile-stats">
+   <div class="stat">
+    <strong id="profilePoints">0</strong>
+    <small>Puntos</small>
+   </div>
+   <div class="stat">
+    <strong id="profileCompletions">0</strong>
+    <small>Completions</small>
+   </div>
+  </div>
+ </section>
 
-    function renderPlayers() {
-      const query = search.value.trim().toLowerCase();
+ <section class="panel">
+  <h2>Historial de completions</h2>
+  <div id="history"></div>
+ </section>
+</section>
+</main>
 
-      const filtered = players.filter(player =>
-        player.name.toLowerCase().includes(query)
-      );
+<footer>PanasGDList · Perfiles de jugadores</footer>
 
-      if (!filtered.length) {
-        grid.innerHTML =
-          '<div class="empty">No se encontraron jugadores.</div>';
-        return;
-      }
+<script>
+const $=id=>document.getElementById(id);
 
-      grid.innerHTML = filtered.map(player => `
-        <article class="profile-card">
-          <div class="profile-avatar">
-            ${escapeHTML(player.name.charAt(0).toUpperCase())}
-          </div>
-          <h3>${escapeHTML(player.name)}</h3>
-          <p>${player.completions} completions</p>
-          <p>${player.points} puntos</p>
-        </article>
-      `).join("");
-    }
+let players=[];
+let completions=[];
+let levels=[];
 
-    async function loadPlayers() {
-      try {
-        const response = await fetch("./levels.json?t=" + Date.now());
-        if (!response.ok) throw new Error();
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
 
-        const data = await response.json();
-        const levels = Array.isArray(data.levels) ? data.levels : [];
+function calcularPuntos(position){
+ position=Number(position);
+ if(position===1)return 50;
+ if(position>=2&&position<=5)return 35;
+ if(position>=6&&position<=10)return 25;
+ if(position>=11&&position<=25)return 20;
+ if(position>=26)return 10;
+ return 0;
+}
 
-        const grouped = {};
+function getName(player){
+ return typeof player==="string"?player:player?.name;
+}
 
-        levels.forEach(level => {
-          const name = String(level.player || "").trim();
-          if (!name) return;
+function getPlayerStats(name){
+ const history=completions.filter(c=>c.player===name);
 
-          if (!grouped[name]) {
-            grouped[name] = {
-              name,
-              completions: 0,
-              points: 0
-            };
-          }
+ let points=0;
 
-          grouped[name].completions++;
-          grouped[name].points += Number(level.points) || 0;
-        });
+ history.forEach(c=>{
+  const level=levels.find(l=>l.name===c.level);
+  if(level)points+=calcularPuntos(level.position);
+ });
 
-        players = Object.values(grouped);
-        renderPlayers();
+ return {history,points};
+}
 
-      } catch (error) {
-        grid.innerHTML =
-          '<div class="empty">No se pudieron cargar los jugadores.</div>';
-      }
-    }
+function formatDate(value){
+ if(!value)return "Fecha no disponible";
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return "Fecha no disponible";
+ return date.toLocaleDateString("es-CO",{
+  year:"numeric",month:"long",day:"numeric"
+ });
+}
 
-    search.addEventListener("input", renderPlayers);
-    loadPlayers();
-  </script>
+function renderPlayers(){
+ const sorted=players.map(getName).filter(Boolean).map(name=>({
+  name,
+  ...getPlayerStats(name)
+ }));
+
+ sorted.sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+
+ $("totalPlayers").textContent=sorted.length;
+ $("totalCompletions").textContent=completions.length;
+
+ if(!sorted.length){
+  $("playerList").innerHTML='<div class="empty">Todavía no hay jugadores registrados.</div>';
+  return;
+ }
+
+ $("playerList").innerHTML=sorted.map((p,i)=>`
+  <article class="player" onclick="showProfile('${encodeURIComponent(p.name)}')">
+   <div class="player-rank">#${i+1}</div>
+   <div class="player-info">
+    <strong>${escapeHTML(p.name)}</strong>
+    <small>${p.history.length} completions</small>
+   </div>
+   <div class="player-points">${p.points} pts</div>
+  </article>
+ `).join("");
+}
+
+function showProfile(encodedName){
+ const name=decodeURIComponent(encodedName);
+ const stats=getPlayerStats(name);
+
+ $("listView").classList.add("hidden");
+ $("profileView").classList.remove("hidden");
+
+ $("profileName").textContent=name;
+ $("profilePoints").textContent=stats.points;
+ $("profileCompletions").textContent=stats.history.length;
+
+ if(!stats.history.length){
+  $("history").innerHTML='<div class="empty">Este jugador todavía no tiene completions.</div>';
+ }else{
+  $("history").innerHTML=stats.history
+   .slice()
+   .sort((a,b)=>(new Date(b.date||0).getTime()||0)-(new Date(a.date||0).getTime()||0))
+   .map(c=>{
+    const level=levels.find(l=>l.name===c.level);
+    const points=level?calcularPuntos(level.position):0;
+
+    return `
+     <article class="completion">
+      <strong>${escapeHTML(c.level||"Nivel desconocido")}</strong>
+      <small>
+       Fecha: ${escapeHTML(formatDate(c.date))}<br>
+       Posición actual: ${escapeHTML(level?.position??"No disponible")}<br>
+       Puntos actuales: ${points} pts
+      </small>
+     </article>
+    `;
+   }).join("");
+ }
+
+ window.scrollTo(0,0);
+}
+
+function showList(){
+ $("profileView").classList.add("hidden");
+ $("listView").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+async function loadData(){
+ try{
+  const responses=await Promise.all([
+   fetch("./players.json",{cache:"no-store"}),
+   fetch("./completions.json",{cache:"no-store"}),
+   fetch("./levels.json",{cache:"no-store"})
+  ]);
+
+  if(responses.some(r=>!r.ok)){
+   throw new Error("No se pudieron cargar los archivos de datos.");
+  }
+
+  const data=await Promise.all(responses.map(r=>r.json()));
+
+  players=data[0].players;
+  completions=data[1].completions;
+  levels=data[2].levels;
+
+  if(!Array.isArray(players)||!Array.isArray(completions)||!Array.isArray(levels)){
+   throw new Error("El formato de los archivos no es válido.");
+  }
+
+  renderPlayers();
+
+  $("status").textContent="Jugadores cargados correctamente.";
+  $("status").className="status success";
+
+ }catch(error){
+  $("status").textContent=error.message;
+  $("status").className="status error";
+  $("playerList").innerHTML='<div class="empty">No se pudieron mostrar los jugadores.</div>';
+ }
+}
+
+loadData();
+</script>
 </body>
 </html>
