@@ -15,35 +15,37 @@ export default async function handler(req, res) {
       ADMIN_PASSWORD
     } = process.env;
 
+    // Comprobar configuración
     if (!GITHUB_TOKEN || !GITHUB_REPO || !ADMIN_PASSWORD) {
       return res.status(500).json({
         error: "Faltan variables de entorno en Vercel"
       });
     }
 
-    const body = req.body;
+    if (!/^[\w.-]+\/[\w.-]+$/.test(GITHUB_REPO)) {
+      return res.status(400).json({
+        error: "GITHUB_REPO tiene un formato incorrecto"
+      });
+    }
 
-    if (!body || body.password !== ADMIN_PASSWORD) {
+    const { password, levels } = req.body || {};
+
+    if (password !== ADMIN_PASSWORD) {
       return res.status(401).json({
         error: "Contraseña incorrecta"
       });
     }
 
-    if (!Array.isArray(body.levels) || body.levels.length > 500) {
+    if (!Array.isArray(levels) || levels.length > 500) {
       return res.status(400).json({
         error: "Lista de niveles inválida"
       });
     }
 
-    if (!/^[\w.-]+\/[\w.-]+$/.test(GITHUB_REPO)) {
-      return res.status(400).json({
-        error: "Repositorio inválido"
-      });
-    }
-
     const branch = GITHUB_BRANCH || "main";
 
-    const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/levels.json`;
+    const url =
+      `https://api.github.com/repos/${GITHUB_REPO}/contents/levels.json`;
 
     const headers = {
       Authorization: `Bearer ${GITHUB_TOKEN}`,
@@ -51,6 +53,7 @@ export default async function handler(req, res) {
       "X-GitHub-Api-Version": "2022-11-28"
     };
 
+    // Consultar archivo actual para obtener su SHA
     const current = await fetch(
       `${url}?ref=${encodeURIComponent(branch)}`,
       { headers }
@@ -59,20 +62,21 @@ export default async function handler(req, res) {
     let sha;
 
     if (current.ok) {
-      const file = await current.json();
-      sha = file.sha;
+      sha = (await current.json()).sha;
     } else if (current.status !== 404) {
-      const error = await current.text();
-      return res.status(502).json({
-        error: "Error consultando GitHub",
-        details: error
-      });
+      const details = await current.text();
+
+      throw new Error(
+        `Error consultando levels.json (${current.status}): ${details}`
+      );
     }
 
+    // Preparar los niveles
     const content = JSON.stringify({
-      levels: body.levels
+      levels
     }, null, 2);
 
+    // Guardar en GitHub
     const update = await fetch(url, {
       method: "PUT",
       headers,
@@ -85,22 +89,24 @@ export default async function handler(req, res) {
     });
 
     if (!update.ok) {
-      const error = await update.text();
-      return res.status(502).json({
-        error: "GitHub no pudo guardar los niveles",
-        details: error
-      });
+      const details = await update.text();
+
+      throw new Error(
+        `GitHub rechazó levels.json (${update.status}): ${details}`
+      );
     }
 
     return res.status(200).json({
       success: true,
-      message: "Niveles publicados correctamente"
+      message: "Niveles publicados correctamente",
+      total: levels.length
     });
 
   } catch (error) {
+    console.error("Error publicando niveles:", error);
+
     return res.status(500).json({
-      error: "Error interno al publicar",
-      details: error.message
+      error: error.message || "Error interno al publicar"
     });
   }
 }
