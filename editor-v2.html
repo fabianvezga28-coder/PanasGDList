@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>Editor V2 | PanasGDList</title>
+<style>
+:root{--bg:#080b14;--panel:#111827;--panel2:#0c1220;--field:#090f1c;--text:#f4f5ff;--muted:#929bb1;--accent:#8b5cf6;--green:#22c55e;--red:#ef4444;--border:#252e42}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,select{font:inherit}
+button{border:0;border-radius:9px;padding:11px 14px;color:white;background:#293249;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.primary{background:var(--accent)}
+.danger{background:#7f1d1d}
+.small-btn{padding:8px 10px;font-size:12px}
+input,select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--border);background:var(--field);color:white;margin-top:6px}
+label{display:block;color:var(--muted);font-size:13px;margin-top:12px}
+header{padding:20px;background:#0d1321;border-bottom:1px solid var(--border)}
+.header-inner,main{max-width:1100px;margin:auto}
+.header-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:23px;margin:0}
+header p,.muted{color:var(--muted);font-size:13px}
+main{padding:18px}
+.status{padding:13px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--muted);margin-bottom:16px;font-size:13px;overflow-wrap:anywhere}
+.status.ok{color:var(--green)}
+.status.error{color:#f87171}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
+.tabs button{white-space:nowrap;background:#1b2436}
+.tabs button.active{background:var(--accent)}
+.page{display:none}
+.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.stat,.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat strong{display:block;font-size:27px;margin-top:7px}
+.card h2{font-size:18px;margin:0 0 12px}
+.card p{font-size:13px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 12px}
+.actions,.item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;border:1px solid var(--border);background:var(--panel2);border-radius:10px;margin-top:9px}
+.item-info{flex:1;min-width:0}
+.item-info strong{display:block;overflow-wrap:anywhere}
+.item-info small{display:block;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.empty{text-align:center;padding:20px;color:var(--muted)}
+.hidden{display:none!important}
+@media(max-width:500px){main{padding:12px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="header-inner">
+<div><h1>PanasGDList</h1><p>Editor mejorado V2</p></div>
+<button id="reloadButton">↻ Actualizar</button>
+</div>
+</header>
+<main>
+<div id="status" class="status">Conectando con los datos...</div>
+<nav class="tabs">
+<button class="active" data-page="home">Inicio</button>
+<button data-page="levels">Niveles</button>
+<button data-page="players">Jugadores</button>
+<button data-page="completions">Completions</button>
+<button data-page="ranking">Ranking</button>
+</nav>
+
+<section class="page active" id="home">
+<div class="grid">
+<div class="stat"><span>Niveles</span><strong id="statLevels">0</strong></div>
+<div class="stat"><span>Jugadores</span><strong id="statPlayers">0</strong></div>
+<div class="stat"><span>Completions</span><strong id="statCompletions">0</strong></div>
+</div>
+<div class="card">
+<h2>Administración</h2>
+<p>Gestiona los datos de PanasGDList desde un solo lugar.</p>
+<button class="primary" id="publishAll">Publicar todo</button>
+</div>
+<div class="card"><h2>Últimas completions</h2><div id="recentCompletions"></div></div>
+</section>
+
+<section class="page" id="levels">
+<div class="card">
+<h2 id="levelFormTitle">Añadir nivel</h2>
+<form id="levelForm">
+<div class="form-grid">
+<div><label>Nombre</label><input id="levelName" required></div>
+<div><label>Creador</label><input id="levelCreator"></div>
+<div><label>Dificultad</label><input id="levelDifficulty"></div>
+<div><label>Cover URL</label><input id="levelCover" type="url"></div>
+<div><label>Vídeo URL</label><input id="levelVideo" type="url"></div>
+<div><label>ID del nivel</label><input id="levelId"></div>
+</div>
+<div class="actions">
+<button class="primary" id="saveLevel">Añadir nivel</button>
+<button type="button" id="cancelLevel" class="hidden">Cancelar</button>
+</div>
+</form>
+</div>
+<div class="card">
+<h2>Lista de niveles</h2>
+<input id="searchLevels" placeholder="Buscar nivel...">
+<div id="levelList"></div>
+<button class="primary" id="publishLevels">Publicar niveles</button>
+</div>
+</section>
+
+<section class="page" id="players">
+<div class="card">
+<h2 id="playerFormTitle">Registrar jugador</h2>
+<form id="playerForm">
+<label>Nombre en Geometry Dash</label>
+<input id="playerName" required>
+<div class="actions">
+<button class="primary" id="savePlayer">Añadir jugador</button>
+<button type="button" id="cancelPlayer" class="hidden">Cancelar</button>
+</div>
+</form>
+</div>
+<div class="card">
+<h2>Jugadores registrados</h2>
+<input id="searchPlayers" placeholder="Buscar jugador...">
+<div id="playerList"></div>
+<button class="primary" id="publishPlayers">Publicar jugadores</button>
+</div>
+</section>
+
+<section class="page" id="completions">
+<div class="card">
+<h2 id="completionFormTitle">Registrar completion</h2>
+<form id="completionForm">
+<label>Jugador</label><select id="completionPlayer" required></select>
+<label>Nivel</label><select id="completionLevel" required></select>
+<div class="form-grid">
+<div><label>Vídeo de evidencia</label><input id="completionVideo" type="url"></div>
+<div><label>Imagen de evidencia</label><input id="completionImage" type="url"></div>
+</div>
+<div class="actions">
+<button class="primary" id="saveCompletion">Registrar completion</button>
+<button type="button" id="cancelCompletion" class="hidden">Cancelar</button>
+</div>
+</form>
+</div>
+<div class="card">
+<h2>Completions registradas</h2>
+<input id="searchCompletions" placeholder="Buscar jugador o nivel...">
+<div id="completionList"></div>
+<button class="primary" id="publishCompletions">Publicar completions</button>
+</div>
+</section>
+
+<section class="page" id="ranking">
+<div class="card">
+<h2>Ranking automático</h2>
+<p>Los puntos se calculan usando la posición actual de cada nivel.</p>
+<div id="rankingList"></div>
+</div>
+</section>
+</main>
+
+<script>
+const ENDPOINTS={
+ levels:"/api/publish",
+ players:"/api/players",
+ completions:"/api/completions"
+};
+
+let levels=[],players=[],completions=[];
+let editingLevel=-1,editingPlayer=-1,editingCompletion=-1;
+let loading=false;
+
+const $=id=>document.getElementById(id);
+
+function setStatus(message,type=""){
+ $("status").textContent=message;
+ $("status").className="status "+type;
+}
+
+function pointsFor(position){
+ position=Number(position);
+ if(position===1)return 50;
+ if(position>=2&&position<=5)return 35;
+ if(position>=6&&position<=10)return 25;
+ if(position>=11&&position<=25)return 20;
+ if(position>=26)return 10;
+ return 0;
+}
+
+function getLevel(name){
+ return levels.find(level=>level.name===name);
+}
+
+function sortLevels(){
+ levels.sort((a,b)=>Number(a.position)-Number(b.position));
+ levels.forEach((level,index)=>level.position=index+1);
+}
+
+function calculateRanking(){
+ return players.map(player=>{
+  let points=0,total=0;
+  completions.forEach(completion=>{
+   if(completion.player!==player)return;
+   const level=getLevel(completion.level);
+   if(level){points+=pointsFor(level.position);total++;}
+  });
+  return {player,points,total};
+ }).sort((a,b)=>b.points-a.points||b.total-a.total||a.player.localeCompare(b.player));
+}
+
+async function loadFile(file){
+ const response=await fetch("./"+file+"?t="+Date.now(),{cache:"no-store"});
+ if(!response.ok)throw new Error(file+" respondió HTTP "+response.status);
+ return response.json();
+}
+
+async function loadAll(){
+ if(loading)return;
+ loading=true;
+ $("reloadButton").disabled=true;
+ setStatus("Conectando con GitHub...");
+
+ try{
+  const data=await Promise.all([
+   loadFile("levels.json"),
+   loadFile("players.json"),
+   loadFile("completions.json")
+  ]);
+  const [l,p,c]=data;
+  if(!Array.isArray(l.levels)||!Array.isArray(p.players)||!Array.isArray(c.completions)){
+   throw new Error("Formato incorrecto en los JSON");
+  }
+  levels=l.levels;
+  players=p.players.map(p=>typeof p==="string"?p:p.name).filter(Boolean);
+  completions=c.completions;
+  sortLevels();
+  renderAll();
+  setStatus("Datos cargados correctamente.","ok");
+ }catch(error){
+  setStatus("Error de carga: "+error.message,"error");
+ }finally{
+  loading=false;
+  $("reloadButton").disabled=false;
+ }
+}
+
+function makeButton(text,className,action){
+ const button=document.createElement("button");
+ button.textContent=text;
+ button.className=className||"";
+ button.onclick=action;
+ return button;
+}
+
+function makeItem(title,description,actions=[]){
+ const div=document.createElement("div");
+ div.className="item";
+ const info=document.createElement("div");
+ info.className="item-info";
+ const strong=document.createElement("strong");
+ strong.textContent=title;
+ const small=document.createElement("small");
+ small.textContent=description||"";
+ info.append(strong,small);
+ div.append(info);
+ if(actions.length){
+  const buttons=document.createElement("div");
+  buttons.className="item-actions";
+  actions.forEach(button=>buttons.append(button));
+  div.append(buttons);
+ }
+ return div;
+}
+
+function renderAll(){
+ renderStats();renderLevels();renderPlayers();
+ renderCompletions();renderRanking();renderRecent();updateSelects();
+}
+
+function renderStats(){
+ $("statLevels").textContent=levels.length;
+ $("statPlayers").textContent=players.length;
+ $("statCompletions").textContent=completions.length;
+}
+
+function renderLevels(){
+ const list=$("levelList");list.replaceChildren();
+ const query=$("searchLevels").value.toLowerCase();
+ const filtered=levels.map((level,index)=>({...level,_index:index}))
+ .filter(level=>(level.name||"").toLowerCase().includes(query))
+ .sort((a,b)=>a.position-b.position);
+
+ if(!filtered.length){list.innerHTML='<div class="empty">No hay niveles.</div>';return;}
+
+ filtered.forEach(level=>{
+  const up=makeButton("↑","small-btn",()=>moveLevel(level._index,-1));
+  const down=makeButton("↓","small-btn",()=>moveLevel(level._index,1));
+  const edit=makeButton("Editar","small-btn",()=>editLevel(level._index));
+  const del=makeButton("Eliminar","danger small-btn",()=>deleteLevel(level._index));
+  up.disabled=level._index===0;
+  down.disabled=level._index===levels.length-1;
+  list.append(makeItem("#"+level.position+" — "+level.name,
+   (level.difficulty||"Sin dificultad")+" · "+(level.creator||"Sin creador"),
+   [up,down,edit,del]));
+ });
+}
+
+function moveLevel(index,direction){
+ const next=index+direction;
+ if(next<0||next>=levels.length)return;
+ [levels[index],levels[next]]=[levels[next],levels[index]];
+ sortLevels();renderAll();
+ setStatus("Orden actualizado localmente. Publica los niveles para guardar.","ok");
+}
+
+function editLevel(index){
+ const level=levels[index];editingLevel=index;
+ $("levelName").value=level.name||"";
+ $("levelCreator").value=level.creator||"";
+ $("levelDifficulty").value=level.difficulty||"";
+ $("levelCover").value=level.cover||"";
+ $("levelVideo").value=level.video||"";
+ $("levelId").value=level.id||"";
+ $("levelFormTitle").textContent="Editar nivel";
+ $("saveLevel").textContent="Guardar cambios";
+ $("cancelLevel").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function resetLevelForm(){
+ editingLevel=-1;$("levelForm").reset();
+ $("levelFormTitle").textContent="Añadir nivel";
+ $("saveLevel").textContent="Añadir nivel";
+ $("cancelLevel").classList.add("hidden");
+}
+
+$("cancelLevel").onclick=resetLevelForm;
+
+$("levelForm").onsubmit=e=>{
+ e.preventDefault();
+ const name=$("levelName").value.trim();
+ if(!name)return;
+ if(levels.some((l,i)=>l.name.toLowerCase()===name.toLowerCase()&&i!==editingLevel)){
+  alert("Ya existe ese nivel.");return;
+ }
+ const oldPosition=editingLevel>=0?levels[editingLevel].position:levels.length+1;
+ const level={
+  name,position:oldPosition,
+  creator:$("levelCreator").value.trim(),
+  difficulty:$("levelDifficulty").value.trim(),
+  cover:$("levelCover").value.trim(),
+  video:$("levelVideo").value.trim(),
+  id:$("levelId").value.trim()
+ };
+ if(editingLevel>=0)levels[editingLevel]=level;
+ else levels.push(level);
+ sortLevels();resetLevelForm();renderAll();
+ setStatus("Nivel guardado localmente. Publica los niveles para guardar.","ok");
+};
+
+function deleteLevel(index){
+ const name=levels[index].name;
+ if(completions.some(c=>c.level===name)){
+  alert("Este nivel tiene completions registradas. Elimínalas primero.");
+  return;
+ }
+ if(!confirm("¿Eliminar "+name+"?"))return;
+ levels.splice(index,1);sortLevels();renderAll();
+ setStatus("Nivel eliminado. Publica los niveles para guardar.","ok");
+}
+
+function renderPlayers(){
+ const list=$("playerList");list.replaceChildren();
+ const query=$("searchPlayers").value.toLowerCase();
+ const ranking=calculateRanking().filter(x=>x.player.toLowerCase().includes(query));
+ if(!ranking.length){list.innerHTML='<div class="empty">No hay jugadores.</div>';return;}
+ ranking.forEach((entry,index)=>{
+  const edit=makeButton("Editar","small-btn",()=>editPlayer(entry.player));
+  const del=makeButton("Eliminar","danger small-btn",()=>deletePlayer(entry.player));
+  list.append(makeItem("#"+(index+1)+" "+entry.player,
+   entry.points+" puntos · "+entry.total+" completions",[edit,del]));
+ });
+}
+
+function editPlayer(player){
+ editingPlayer=players.indexOf(player);
+ $("playerName").value=player;
+ $("playerFormTitle").textContent="Editar jugador";
+ $("savePlayer").textContent="Guardar jugador";
+ $("cancelPlayer").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function resetPlayerForm(){
+ editingPlayer=-1;$("playerForm").reset();
+ $("playerFormTitle").textContent="Registrar jugador";
+ $("savePlayer").textContent="Añadir jugador";
+ $("cancelPlayer").classList.add("hidden");
+}
+
+$("cancelPlayer").onclick=resetPlayerForm;
+
+$("playerForm").onsubmit=e=>{
+ e.preventDefault();
+ const name=$("playerName").value.trim();
+ if(!name)return;
+ if(players.some((p,i)=>p.toLowerCase()===name.toLowerCase()&&i!==editingPlayer)){
+  alert("Ese jugador ya existe.");return;
+ }
+ if(editingPlayer>=0){
+  const old=players[editingPlayer];
+  players[editingPlayer]=name;
+  completions.forEach(c=>{if(c.player===old)c.player=name;});
+ }else players.push(name);
+ resetPlayerForm();renderAll();
+ setStatus("Jugador actualizado localmente. Publica los jugadores y completions para guardar.","ok");
+};
+
+function deletePlayer(player){
+ if(completions.some(c=>c.player===player)){
+  alert("Este jugador tiene completions. Elimina sus completions primero.");
+  return;
+ }
+ if(!confirm("¿Eliminar a "+player+"?"))return;
+ players=players.filter(p=>p!==player);renderAll();
+ setStatus("Jugador eliminado localmente. Publica los jugadores para guardar.","ok");
+}
+
+function updateSelects(){
+ const ps=$("completionPlayer"),ls=$("completionLevel");
+ const oldPlayer=ps.value,oldLevel=ls.value;
+ ps.replaceChildren();ls.replaceChildren();
+ players.forEach(player=>{
+  const o=document.createElement("option");o.value=player;o.textContent=player;ps.append(o);
+ });
+ levels.forEach(level=>{
+  const o=document.createElement("option");o.value=level.name;
+  o.textContent="#"+level.position+" — "+level.name;ls.append(o);
+ });
+ if(players.includes(oldPlayer))ps.value=oldPlayer;
+ if(levels.some(l=>l.name===oldLevel))ls.value=oldLevel;
+}
+
+function renderCompletions(){
+ const list=$("completionList");list.replaceChildren();
+ const query=$("searchCompletions").value.toLowerCase();
+ const filtered=completions.map((c,index)=>({...c,_index:index}))
+ .filter(c=>(c.player||"").toLowerCase().includes(query)||(c.level||"").toLowerCase().includes(query));
+ if(!filtered.length){list.innerHTML='<div class="empty">No hay completions.</div>';return;}
+ filtered.forEach(c=>{
+  const level=getLevel(c.level);
+  const points=level?pointsFor(level.position):0;
+  const edit=makeButton("Editar","small-btn",()=>editCompletion(c._index));
+  const del=makeButton("Eliminar","danger small-btn",()=>deleteCompletion(c._index));
+  list.append(makeItem(c.player+" — "+c.level,
+   points+" puntos · "+(c.date||"Sin fecha"),[edit,del]));
+ });
+}
+
+function editCompletion(index){
+ const c=completions[index];editingCompletion=index;
+ $("completionPlayer").value=c.player;
+ $("completionLevel").value=c.level;
+ $("completionVideo").value=c.video||"";
+ $("completionImage").value=c.evidenceImage||"";
+ $("completionFormTitle").textContent="Editar completion";
+ $("saveCompletion").textContent="Guardar cambios";
+ $("cancelCompletion").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function resetCompletionForm(){
+ editingCompletion=-1;$("completionForm").reset();
+ $("completionFormTitle").textContent="Registrar completion";
+ $("saveCompletion").textContent="Registrar completion";
+ $("cancelCompletion").classList.add("hidden");
+}
+
+$("cancelCompletion").onclick=resetCompletionForm;
+
+$("completionForm").onsubmit=e=>{
+ e.preventDefault();
+ const player=$("completionPlayer").value;
+ const level=$("completionLevel").value;
+ if(!player||!level){alert("Registra primero jugadores y niveles.");return;}
+ if(completions.some((c,i)=>c.player===player&&c.level===level&&i!==editingCompletion)){
+  alert("Esta completion ya está registrada.");return;
+ }
+ const previous=editingCompletion>=0?completions[editingCompletion]:null;
+ const completion={
+  id:previous?.id||"completion_"+Date.now(),
+  player,level,
+  video:$("completionVideo").value.trim(),
+  evidenceImage:$("completionImage").value.trim(),
+  date:previous?.date||new Date().toISOString().slice(0,10)
+ };
+ if(editingCompletion>=0)completions[editingCompletion]=completion;
+ else completions.push(completion);
+ resetCompletionForm();renderAll();
+ setStatus("Completion guardada localmente. Publica las completions para guardar.","ok");
+};
+
+function deleteCompletion(index){
+ if(!confirm("¿Eliminar esta completion?"))return;
+ completions.splice(index,1);renderAll();
+ setStatus("Completion eliminada localmente. Publica para guardar.","ok");
+}
+
+function renderRanking(){
+ const list=$("rankingList");list.replaceChildren();
+ const ranking=calculateRanking();
+ if(!ranking.length){list.innerHTML='<div class="empty">No hay jugadores.</div>';return;}
+ ranking.forEach((entry,index)=>{
+  list.append(makeItem("#"+(index+1)+" "+entry.player,
+   entry.points+" puntos · "+entry.total+" completions"));
+ });
+}
+
+function renderRecent(){
+ const list=$("recentCompletions");list.replaceChildren();
+ completions.slice(-5).reverse().forEach(c=>{
+  list.append(makeItem(c.player+" — "+c.level,c.date||"Sin fecha"));
+ });
+ if(!completions.length)list.innerHTML='<div class="empty">Todavía no hay completions.</div>';
+}
+
+async function postData(endpoint,data,password){
+ const response=await fetch(endpoint,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({...data,password})
+ });
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(result.error||"Error HTTP "+response.status);
+ return result;
+}
+
+async function publishOne(endpoint,data,button){
+ const password=prompt("Contraseña de administración:");
+ if(password===null)return;
+ button.disabled=true;
+ try{
+  setStatus("Publicando cambios...");
+  const result=await postData(endpoint,data,password);
+  setStatus(result.message||"Publicado correctamente.","ok");
+  await loadAll();
+ }catch(error){setStatus("Error al publicar: "+error.message,"error");}
+ finally{button.disabled=false;}
+}
+
+async function publishAll(button){
+ const password=prompt("Contraseña de administración:");
+ if(password===null)return;
+ button.disabled=true;
+ try{
+  const tasks=[
+   [ENDPOINTS.levels,{levels}],
+   [ENDPOINTS.players,{players}],
+   [ENDPOINTS.completions,{completions}]
+  ];
+  for(let i=0;i<tasks.length;i++){
+   setStatus("Publicando "+(i+1)+" de 3...");
+   await postData(tasks[i][0],tasks[i][1],password);
+  }
+  setStatus("¡Los tres archivos se publicaron correctamente!","ok");
+  await loadAll();
+ }catch(error){setStatus("Error al publicar: "+error.message,"error");}
+ finally{button.disabled=false;}
+}
+
+$("publishLevels").onclick=function(){publishOne(ENDPOINTS.levels,{levels},this);};
+$("publishPlayers").onclick=function(){publishOne(ENDPOINTS.players,{players},this);};
+$("publishCompletions").onclick=function(){publishOne(ENDPOINTS.completions,{completions},this);};
+$("publishAll").onclick=function(){publishAll(this);};
+$("reloadButton").onclick=loadAll;
+
+document.querySelectorAll(".tabs button").forEach(button=>{
+ button.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  button.classList.add("active");
+  $(button.dataset.page).classList.add("active");
+ };
+});
+
+$("searchLevels").oninput=renderLevels;
+$("searchPlayers").oninput=renderPlayers;
+$("searchCompletions").oninput=renderCompletions;
+
+loadAll();
+</script>
+</body>
+</html>
