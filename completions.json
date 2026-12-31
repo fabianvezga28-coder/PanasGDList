@@ -279,6 +279,36 @@
       "video": "",
       "evidenceImage": "",
       "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798680585764",
+      "player": "SpawnGD",
+      "level": "AnybodyCanFindLove",
+      "position": 20,
+      "points": 20,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798680606012",
+      "player": "FabiGD2013",
+      "level": "AnybodyCanFindLove",
+      "position": 20,
+      "points": 20,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798680645005",
+      "player": "FabiGD2013",
+      "level": "When You find me",
+      "position": 14,
+      "points": 20,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
     }
   ]
 }
