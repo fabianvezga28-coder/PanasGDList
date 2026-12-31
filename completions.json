@@ -21,17 +21,67 @@
       "date": "2026-12-31"
     },
     {
-      "id": "completion_1798676023791",
-      "player": "MATIXDGD",
-      "level": "Dark Odyssey",
-      "position": 3,
+      "id": "completion_1798676353999",
+      "player": "FabiGD2013",
+      "level": "Acropolis",
+      "position": 7,
+      "points": 25,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798676364612",
+      "player": "FabiGD2013",
+      "level": "Croassroads",
+      "position": 8,
+      "points": 25,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798676366422",
+      "player": "FabiGD2013",
+      "level": "Future funk II",
+      "position": 10,
+      "points": 25,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798676368888",
+      "player": "FabiGD2013",
+      "level": "Future funk",
+      "position": 12,
+      "points": 20,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798676378079",
+      "player": "FabiGD2013",
+      "level": "Lit fuse",
+      "position": 5,
       "points": 35,
       "video": "",
       "evidenceImage": "",
       "date": "2026-12-31"
     },
     {
-      "id": "completion_1798676029591",
+      "id": "completion_1798676385181",
+      "player": "FabiGD2013",
+      "level": "Windy landscape",
+      "position": 9,
+      "points": 25,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798676398381",
       "player": "MATIXDGD",
       "level": "Acu",
       "position": 4,
@@ -41,11 +91,71 @@
       "date": "2026-12-31"
     },
     {
-      "id": "completion_1798676530953",
+      "id": "completion_1798676400939",
+      "player": "MATIXDGD",
+      "level": "Dark Odyssey",
+      "position": 3,
+      "points": 35,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798676402862",
       "player": "FabiGD2013",
-      "level": "Troll madness",
-      "position": 13,
+      "level": "Mikumikumikumiku",
+      "position": 6,
+      "points": 25,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798676426326",
+      "player": "MATIXDGD",
+      "level": "Future funk II",
+      "position": 10,
+      "points": 25,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798676447448",
+      "player": "MATIXDGD",
+      "level": "Mikumikumikumiku",
+      "position": 6,
+      "points": 25,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798676560116",
+      "player": "TWISTEDGD25",
+      "level": "64",
+      "position": 11,
       "points": 20,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798676565573",
+      "player": "TWISTEDGD25",
+      "level": "Future funk",
+      "position": 12,
+      "points": 20,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798676573068",
+      "player": "TWISTEDGD25",
+      "level": "Lit fuse",
+      "position": 5,
+      "points": 35,
       "video": "",
       "evidenceImage": "",
       "date": "2026-12-31"
