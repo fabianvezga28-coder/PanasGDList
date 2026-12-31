@@ -1,8 +1,26 @@
 {
   "levels": [
     {
-      "name": "Trollmachine",
+      "name": "Heavens Door",
       "position": 1,
+      "creator": "Grey448",
+      "difficulty": "Extreme demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Maybe Possible Thing",
+      "position": 2,
+      "creator": "Grey448",
+      "difficulty": "Extreme demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Trollmachine",
+      "position": 3,
       "creator": "FabiGD2013",
       "difficulty": "Extreme demon",
       "cover": "",
@@ -11,7 +29,7 @@
     },
     {
       "name": "Cataclysm",
-      "position": 2,
+      "position": 4,
       "creator": "MATIXDGD",
       "difficulty": "Extreme demon",
       "cover": "",
@@ -20,7 +38,7 @@
     },
     {
       "name": "Dark Odyssey",
-      "position": 3,
+      "position": 5,
       "creator": "MATIXDGD",
       "difficulty": "Extreme demon",
       "cover": "",
@@ -28,8 +46,17 @@
       "id": ""
     },
     {
+      "name": "Memories III",
+      "position": 6,
+      "creator": "Grey448",
+      "difficulty": "Extreme demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
       "name": "Acu",
-      "position": 4,
+      "position": 7,
       "creator": "FabiGD2013",
       "difficulty": "Extreme demon",
       "cover": "",
@@ -38,33 +65,6 @@
     },
     {
       "name": "Lit fuse",
-      "position": 5,
-      "creator": "FabiGD2013",
-      "difficulty": "Insane demon",
-      "cover": "",
-      "video": "",
-      "id": ""
-    },
-    {
-      "name": "Mikumikumikumiku",
-      "position": 6,
-      "creator": "MATIXDGD",
-      "difficulty": "Insane demon",
-      "cover": "",
-      "video": "",
-      "id": ""
-    },
-    {
-      "name": "Acropolis",
-      "position": 7,
-      "creator": "ItsThiagoGD",
-      "difficulty": "Insane demon",
-      "cover": "",
-      "video": "",
-      "id": ""
-    },
-    {
-      "name": "Croassroads",
       "position": 8,
       "creator": "FabiGD2013",
       "difficulty": "Insane demon",
@@ -73,8 +73,35 @@
       "id": ""
     },
     {
-      "name": "Windy landscape",
+      "name": "Mikumikumikumiku",
       "position": 9,
+      "creator": "MATIXDGD",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Acropolis",
+      "position": 10,
+      "creator": "ItsThiagoGD",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Croassroads",
+      "position": 11,
+      "creator": "FabiGD2013",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Windy landscape",
+      "position": 12,
       "creator": "FabiGD2013",
       "difficulty": "Insane demon",
       "cover": "",
@@ -83,7 +110,7 @@
     },
     {
       "name": "Future funk II",
-      "position": 10,
+      "position": 13,
       "creator": "FabiGD2013",
       "difficulty": "Insane demon",
       "cover": "",
@@ -92,7 +119,7 @@
     },
     {
       "name": "64",
-      "position": 11,
+      "position": 14,
       "creator": "TWISTEDGD25",
       "difficulty": "Insane demon",
       "cover": "",
@@ -101,7 +128,7 @@
     },
     {
       "name": "Future funk",
-      "position": 12,
+      "position": 15,
       "creator": "FabiGD2013",
       "difficulty": "Hard demon",
       "cover": "",
@@ -110,7 +137,7 @@
     },
     {
       "name": "Nine circles",
-      "position": 13,
+      "position": 16,
       "creator": "FabiGD2013",
       "difficulty": "Hard demon",
       "cover": "",
@@ -119,7 +146,7 @@
     },
     {
       "name": "RGB",
-      "position": 14,
+      "position": 17,
       "creator": "TWISTEDGD25",
       "difficulty": "Hard demon",
       "cover": "",
