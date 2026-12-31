@@ -199,6 +199,46 @@
       "video": "",
       "evidenceImage": "",
       "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798679239990",
+      "player": "Grey448",
+      "level": "Heavens Door",
+      "position": 1,
+      "points": 50,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798679244802",
+      "player": "Grey448",
+      "level": "Maybe Possible Thing",
+      "position": 2,
+      "points": 35,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798679253861",
+      "player": "Grey448",
+      "level": "Acu",
+      "position": 7,
+      "points": 25,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798679259444",
+      "player": "Grey448",
+      "level": "Memories III",
+      "position": 6,
+      "points": 25,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2026-12-31"
     }
   ]
 }
