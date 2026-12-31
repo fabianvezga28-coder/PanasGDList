@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -305,12 +304,19 @@ function renderLevels(){
  });
 }
 
+/* ARREGLO: reordenar sin volver a ordenar por las posiciones antiguas */
 function moveLevel(index,direction){
  const next=index+direction;
  if(next<0||next>=levels.length)return;
+
  [levels[index],levels[next]]=[levels[next],levels[index]];
- sortLevels();renderAll();
- setStatus("Orden actualizado localmente. Publica los niveles para guardar.","ok");
+
+ levels.forEach((level,i)=>{
+  level.position=i+1;
+ });
+
+ renderAll();
+ setStatus("Orden actualizado. Publica los niveles para guardar los cambios.","ok");
 }
 
 function editLevel(index){
@@ -400,30 +406,126 @@ function resetPlayerForm(){
 
 $("cancelPlayer").onclick=resetPlayerForm;
 
-$("playerForm").onsubmit=e=>{
+/* ARREGLO: añadir y editar jugadores publica automáticamente */
+$("playerForm").onsubmit=async e=>{
  e.preventDefault();
+
  const name=$("playerName").value.trim();
  if(!name)return;
+
  if(players.some((p,i)=>p.toLowerCase()===name.toLowerCase()&&i!==editingPlayer)){
-  alert("Ese jugador ya existe.");return;
+  alert("Ese jugador ya existe.");
+  return;
  }
+
+ const password=prompt("Contraseña de administración:");
+ if(password===null)return;
+
+ const oldPlayers=[...players];
+ const oldCompletions=completions.map(c=>({...c}));
+
+ const nextPlayers=[...players];
+ const nextCompletions=completions.map(c=>({...c}));
+
+ let renamed=false;
+
  if(editingPlayer>=0){
-  const old=players[editingPlayer];
-  players[editingPlayer]=name;
-  completions.forEach(c=>{if(c.player===old)c.player=name;});
- }else players.push(name);
- resetPlayerForm();renderAll();
- setStatus("Jugador actualizado localmente. Publica los jugadores y completions para guardar.","ok");
+  const old=nextPlayers[editingPlayer];
+  nextPlayers[editingPlayer]=name;
+
+  if(old!==name){
+   renamed=true;
+   nextCompletions.forEach(c=>{
+    if(c.player===old)c.player=name;
+   });
+  }
+ }else{
+  nextPlayers.push(name);
+ }
+
+ const button=$("savePlayer");
+ button.disabled=true;
+
+ try{
+  setStatus("Guardando jugador en GitHub...");
+
+  await postData(
+   ENDPOINTS.players,
+   {players:nextPlayers},
+   password
+  );
+
+  if(renamed){
+   try{
+    await postData(
+     ENDPOINTS.completions,
+     {completions:nextCompletions},
+     password
+    );
+   }catch(error){
+    players=nextPlayers;
+    completions=oldCompletions;
+    resetPlayerForm();
+    renderAll();
+    setStatus(
+     "El jugador se guardó, pero falló la actualización de completions: "+error.message,
+     "error"
+    );
+    return;
+   }
+  }
+
+  players=nextPlayers;
+  completions=nextCompletions;
+
+  resetPlayerForm();
+  renderAll();
+
+  setStatus("¡Jugador guardado correctamente en GitHub!","ok");
+  await loadAll();
+
+ }catch(error){
+  players=oldPlayers;
+  completions=oldCompletions;
+  renderAll();
+  setStatus("Error guardando jugador: "+error.message,"error");
+ }finally{
+  button.disabled=false;
+ }
 };
 
-function deletePlayer(player){
+/* ARREGLO: eliminar también publica automáticamente */
+async function deletePlayer(player){
  if(completions.some(c=>c.player===player)){
   alert("Este jugador tiene completions. Elimina sus completions primero.");
   return;
  }
+
  if(!confirm("¿Eliminar a "+player+"?"))return;
- players=players.filter(p=>p!==player);renderAll();
- setStatus("Jugador eliminado localmente. Publica los jugadores para guardar.","ok");
+
+ const password=prompt("Contraseña de administración:");
+ if(password===null)return;
+
+ const nextPlayers=players.filter(p=>p!==player);
+
+ try{
+  setStatus("Eliminando jugador de GitHub...");
+
+  await postData(
+   ENDPOINTS.players,
+   {players:nextPlayers},
+   password
+  );
+
+  players=nextPlayers;
+  renderAll();
+
+  setStatus("¡Jugador eliminado y guardado en GitHub!","ok");
+  await loadAll();
+
+ }catch(error){
+  setStatus("Error eliminando jugador: "+error.message,"error");
+ }
 }
 
 function updateSelects(){
