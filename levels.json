@@ -10,7 +10,7 @@
       "id": ""
     },
     {
-      "name": "Dark Odyssey",
+      "name": "Cataclysm",
       "position": 2,
       "creator": "MATIXDGD",
       "difficulty": "Extreme demon",
@@ -19,10 +19,91 @@
       "id": ""
     },
     {
-      "name": "Acu",
+      "name": "Dark Odyssey",
       "position": 3,
+      "creator": "MATIXDGD",
+      "difficulty": "Extreme demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Acu",
+      "position": 4,
       "creator": "FabiGD2013",
       "difficulty": "Extreme demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Lit fuse",
+      "position": 5,
+      "creator": "FabiGD2013",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Mikumikumikumiku",
+      "position": 6,
+      "creator": "MATIXDGD",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Acropolis",
+      "position": 7,
+      "creator": "ItsThiagoGD",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Croassroads",
+      "position": 8,
+      "creator": "FabiGD2013",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Windy landscape",
+      "position": 9,
+      "creator": "FabiGD2013",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Future funk II",
+      "position": 10,
+      "creator": "FabiGD2013",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "64",
+      "position": 11,
+      "creator": "TWISTEDGD25",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Future funk",
+      "position": 12,
+      "creator": "FabiGD2013",
+      "difficulty": "Hard demon",
       "cover": "",
       "video": "",
       "id": ""
