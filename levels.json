@@ -64,7 +64,7 @@
       "id": ""
     },
     {
-      "name": "Lit fuse",
+      "name": "Poltergeist",
       "position": 8,
       "creator": "FabiGD2013",
       "difficulty": "Insane demon",
@@ -73,8 +73,17 @@
       "id": ""
     },
     {
-      "name": "Mikumikumikumiku",
+      "name": "Lit fuse",
       "position": 9,
+      "creator": "FabiGD2013",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Mikumikumikumiku",
+      "position": 10,
       "creator": "MATIXDGD",
       "difficulty": "Insane demon",
       "cover": "",
@@ -83,7 +92,7 @@
     },
     {
       "name": "Acropolis",
-      "position": 10,
+      "position": 11,
       "creator": "ItsThiagoGD",
       "difficulty": "Insane demon",
       "cover": "",
@@ -92,15 +101,6 @@
     },
     {
       "name": "Croassroads",
-      "position": 11,
-      "creator": "FabiGD2013",
-      "difficulty": "Insane demon",
-      "cover": "",
-      "video": "",
-      "id": ""
-    },
-    {
-      "name": "Windy landscape",
       "position": 12,
       "creator": "FabiGD2013",
       "difficulty": "Insane demon",
@@ -109,7 +109,7 @@
       "id": ""
     },
     {
-      "name": "Future funk II",
+      "name": "Windy landscape",
       "position": 13,
       "creator": "FabiGD2013",
       "difficulty": "Insane demon",
@@ -118,7 +118,7 @@
       "id": ""
     },
     {
-      "name": "When You find me",
+      "name": "Supersonic",
       "position": 14,
       "creator": "FabiGD2013",
       "difficulty": "Insane demon",
@@ -127,8 +127,26 @@
       "id": ""
     },
     {
-      "name": "64",
+      "name": "Future funk II",
       "position": 15,
+      "creator": "FabiGD2013",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "When You find me",
+      "position": 16,
+      "creator": "FabiGD2013",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "64",
+      "position": 17,
       "creator": "TWISTEDGD25",
       "difficulty": "Insane demon",
       "cover": "",
@@ -137,7 +155,7 @@
     },
     {
       "name": "Future funk",
-      "position": 16,
+      "position": 18,
       "creator": "FabiGD2013",
       "difficulty": "Hard demon",
       "cover": "",
@@ -146,7 +164,7 @@
     },
     {
       "name": "Nine circles",
-      "position": 17,
+      "position": 19,
       "creator": "FabiGD2013",
       "difficulty": "Hard demon",
       "cover": "",
@@ -155,7 +173,7 @@
     },
     {
       "name": "RGB",
-      "position": 18,
+      "position": 20,
       "creator": "TWISTEDGD25",
       "difficulty": "Hard demon",
       "cover": "",
@@ -164,7 +182,7 @@
     },
     {
       "name": "Forsaken neon",
-      "position": 19,
+      "position": 21,
       "creator": "TWISTEDGD25",
       "difficulty": "Hard demon",
       "cover": "",
@@ -172,8 +190,17 @@
       "id": ""
     },
     {
+      "name": "Crazy",
+      "position": 22,
+      "creator": "FabiGD2013",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
       "name": "AnybodyCanFindLove",
-      "position": 20,
+      "position": 23,
       "creator": "SpawnGD",
       "difficulty": "Hard demon",
       "cover": "",
@@ -182,7 +209,7 @@
     },
     {
       "name": "Jawbreaker",
-      "position": 21,
+      "position": 24,
       "creator": "FabiGD2013",
       "difficulty": "Hard demon",
       "cover": "",
@@ -191,7 +218,7 @@
     },
     {
       "name": "Troll madness",
-      "position": 22,
+      "position": 25,
       "creator": "FabiGD2013",
       "difficulty": "Hard demon",
       "cover": "",
