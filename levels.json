@@ -28,16 +28,16 @@
       "id": ""
     },
     {
-      "name": "Cataclysm",
+      "name": "Denoument",
       "position": 4,
-      "creator": "MATIXDGD",
-      "difficulty": "Extreme demon",
+      "creator": "Grey448",
+      "difficulty": "Insane demon",
       "cover": "",
       "video": "",
       "id": ""
     },
     {
-      "name": "Dark Odyssey",
+      "name": "Cataclysm",
       "position": 5,
       "creator": "MATIXDGD",
       "difficulty": "Extreme demon",
@@ -46,7 +46,7 @@
       "id": ""
     },
     {
-      "name": "Memories III",
+      "name": "Azurite",
       "position": 6,
       "creator": "Grey448",
       "difficulty": "Extreme demon",
@@ -55,8 +55,26 @@
       "id": ""
     },
     {
-      "name": "Acu",
+      "name": "Dark Odyssey",
       "position": 7,
+      "creator": "MATIXDGD",
+      "difficulty": "Extreme demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Memories III",
+      "position": 8,
+      "creator": "Grey448",
+      "difficulty": "Extreme demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Acu",
+      "position": 9,
       "creator": "FabiGD2013",
       "difficulty": "Extreme demon",
       "cover": "",
@@ -65,7 +83,7 @@
     },
     {
       "name": "Poltergeist",
-      "position": 8,
+      "position": 10,
       "creator": "FabiGD2013",
       "difficulty": "Insane demon",
       "cover": "",
@@ -74,7 +92,7 @@
     },
     {
       "name": "Lit fuse",
-      "position": 9,
+      "position": 11,
       "creator": "FabiGD2013",
       "difficulty": "Insane demon",
       "cover": "",
@@ -83,7 +101,7 @@
     },
     {
       "name": "Mikumikumikumiku",
-      "position": 10,
+      "position": 12,
       "creator": "MATIXDGD",
       "difficulty": "Insane demon",
       "cover": "",
@@ -92,7 +110,7 @@
     },
     {
       "name": "Acropolis",
-      "position": 11,
+      "position": 13,
       "creator": "ItsThiagoGD",
       "difficulty": "Insane demon",
       "cover": "",
@@ -101,24 +119,6 @@
     },
     {
       "name": "Croassroads",
-      "position": 12,
-      "creator": "FabiGD2013",
-      "difficulty": "Insane demon",
-      "cover": "",
-      "video": "",
-      "id": ""
-    },
-    {
-      "name": "Windy landscape",
-      "position": 13,
-      "creator": "FabiGD2013",
-      "difficulty": "Insane demon",
-      "cover": "",
-      "video": "",
-      "id": ""
-    },
-    {
-      "name": "Supersonic",
       "position": 14,
       "creator": "FabiGD2013",
       "difficulty": "Insane demon",
@@ -127,7 +127,7 @@
       "id": ""
     },
     {
-      "name": "Future funk II",
+      "name": "Windy landscape",
       "position": 15,
       "creator": "FabiGD2013",
       "difficulty": "Insane demon",
@@ -136,7 +136,7 @@
       "id": ""
     },
     {
-      "name": "When You find me",
+      "name": "Supersonic",
       "position": 16,
       "creator": "FabiGD2013",
       "difficulty": "Insane demon",
@@ -145,8 +145,44 @@
       "id": ""
     },
     {
-      "name": "64",
+      "name": "Crazy II",
       "position": 17,
+      "creator": "Grey448",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Future funk II",
+      "position": 18,
+      "creator": "FabiGD2013",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Magma bound",
+      "position": 19,
+      "creator": "Grey448",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "When You find me",
+      "position": 20,
+      "creator": "FabiGD2013",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "64",
+      "position": 21,
       "creator": "TWISTEDGD25",
       "difficulty": "Insane demon",
       "cover": "",
@@ -155,7 +191,7 @@
     },
     {
       "name": "Future funk",
-      "position": 18,
+      "position": 22,
       "creator": "FabiGD2013",
       "difficulty": "Hard demon",
       "cover": "",
@@ -164,7 +200,7 @@
     },
     {
       "name": "Nine circles",
-      "position": 19,
+      "position": 23,
       "creator": "FabiGD2013",
       "difficulty": "Hard demon",
       "cover": "",
@@ -173,7 +209,7 @@
     },
     {
       "name": "RGB",
-      "position": 20,
+      "position": 24,
       "creator": "TWISTEDGD25",
       "difficulty": "Hard demon",
       "cover": "",
@@ -181,8 +217,17 @@
       "id": ""
     },
     {
+      "name": "Sticky Note",
+      "position": 25,
+      "creator": "Grey448",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
       "name": "Forsaken neon",
-      "position": 21,
+      "position": 26,
       "creator": "TWISTEDGD25",
       "difficulty": "Hard demon",
       "cover": "",
@@ -191,7 +236,7 @@
     },
     {
       "name": "Crazy",
-      "position": 22,
+      "position": 27,
       "creator": "FabiGD2013",
       "difficulty": "Insane demon",
       "cover": "",
@@ -200,7 +245,7 @@
     },
     {
       "name": "AnybodyCanFindLove",
-      "position": 23,
+      "position": 28,
       "creator": "SpawnGD",
       "difficulty": "Hard demon",
       "cover": "",
@@ -209,7 +254,7 @@
     },
     {
       "name": "Jawbreaker",
-      "position": 24,
+      "position": 29,
       "creator": "FabiGD2013",
       "difficulty": "Hard demon",
       "cover": "",
@@ -217,9 +262,81 @@
       "id": ""
     },
     {
+      "name": "Circus Dash II",
+      "position": 30,
+      "creator": "Grey448",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "FishBass",
+      "position": 31,
+      "creator": "Grey448",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
       "name": "Troll madness",
-      "position": 25,
+      "position": 32,
       "creator": "FabiGD2013",
+      "difficulty": "Hard demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Thermodinamix",
+      "position": 33,
+      "creator": "Grey448",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Game time",
+      "position": 34,
+      "creator": "Grey448",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "SFW",
+      "position": 35,
+      "creator": "Grey448",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Diferent Decent",
+      "position": 36,
+      "creator": "Grey448",
+      "difficulty": "Hard demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Nerves",
+      "position": 37,
+      "creator": "Grey448",
+      "difficulty": "Insane demon",
+      "cover": "",
+      "video": "",
+      "id": ""
+    },
+    {
+      "name": "Despacito Circles",
+      "position": 38,
+      "creator": "Grey448",
       "difficulty": "Hard demon",
       "cover": "",
       "video": "",
