@@ -339,6 +339,46 @@
       "video": "",
       "evidenceImage": "",
       "date": "2026-12-31"
+    },
+    {
+      "id": "completion_1798764379250",
+      "player": "FabiGD2013",
+      "level": "Poltergeist",
+      "position": 8,
+      "points": 25,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2027-01-01"
+    },
+    {
+      "id": "completion_1798764384034",
+      "player": "FabiGD2013",
+      "level": "Supersonic",
+      "position": 14,
+      "points": 20,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2027-01-01"
+    },
+    {
+      "id": "completion_1798764388707",
+      "player": "FabiGD2013",
+      "level": "Crazy",
+      "position": 22,
+      "points": 20,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2027-01-01"
+    },
+    {
+      "id": "completion_1798764396576",
+      "player": "MATIXDGD",
+      "level": "Supersonic",
+      "position": 14,
+      "points": 20,
+      "video": "",
+      "evidenceImage": "",
+      "date": "2027-01-01"
     }
   ]
 }
