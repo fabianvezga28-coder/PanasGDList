@@ -579,36 +579,6 @@
       "video": "",
       "evidenceImage": "",
       "date": "2027-01-01"
-    },
-    {
-      "id": "completion_1798765514784",
-      "player": "Grey448",
-      "level": "Denoument",
-      "position": 4,
-      "points": 35,
-      "video": "",
-      "evidenceImage": "",
-      "date": "2027-01-01"
-    },
-    {
-      "id": "completion_1798765526966",
-      "player": "Grey448",
-      "level": "Nine circles",
-      "position": 23,
-      "points": 20,
-      "video": "",
-      "evidenceImage": "",
-      "date": "2027-01-01"
-    },
-    {
-      "id": "completion_1798765532596",
-      "player": "Grey448",
-      "level": "Jawbreaker",
-      "position": 29,
-      "points": 10,
-      "video": "",
-      "evidenceImage": "",
-      "date": "2027-01-01"
     }
   ]
 }
